@@ -5,22 +5,22 @@ import { cn } from "@/lib/cn";
 import { toPersianDigits } from "@/lib/format";
 import { ProductReviews, type ReviewProduct } from "@/features/reviews/components/product-reviews";
 import { reviewsCopy } from "@/features/reviews/copy";
-import { useProductReviews } from "@/features/reviews/use-reviews";
 import { productCopy as t } from "../copy";
 
 type TabKey = "specs" | "description" | "reviews";
 
 type Props = {
   product: ReviewProduct;
+  /** تعداد نظرها (meta.rating.count) برای برچسب تب */
+  reviewCount?: number;
   /** محتوای سروری هر تب؛ هر سه در HTML می‌آیند و فقط تب فعال دیده می‌شود. */
   specs: ReactNode;
   description: ReactNode;
 };
 
 /** تب‌های مشخصات، توضیحات و نظرات. آدرس #reviews تب نظرات را باز می‌کند (لینک امتیاز کنار عنوان). */
-export function ProductTabs({ product, specs, description }: Props) {
+export function ProductTabs({ product, reviewCount = 0, specs, description }: Props) {
   const [tab, setTab] = useState<TabKey>("specs");
-  const { summary } = useProductReviews(product.id);
 
   useEffect(() => {
     const sync = () => {
@@ -44,9 +44,7 @@ export function ProductTabs({ product, specs, description }: Props) {
     {
       key: "reviews",
       label:
-        summary.count > 0
-          ? reviewsCopy.tabWithCount(toPersianDigits(summary.count))
-          : reviewsCopy.tab,
+        reviewCount > 0 ? reviewsCopy.tabWithCount(toPersianDigits(reviewCount)) : reviewsCopy.tab,
     },
   ];
 
