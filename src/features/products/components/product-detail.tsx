@@ -41,7 +41,7 @@ export function ProductDetail({ product }: { product: Product }) {
           <h1 className="text-3xl leading-snug font-semibold lg:text-4xl">{product.name}</h1>
 
           <div className="text-fg-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-            <ProductRating productId={product.id} />
+            <ProductRating rating={product.rating} />
             {product.sku && (
               <span>
                 {productCopy.sku}: <span dir="ltr">{product.sku}</span>
@@ -89,6 +89,7 @@ export function ProductDetail({ product }: { product: Product }) {
 
       <ProductTabs
         product={{ id: product.id, name: product.name, slug: product.slug }}
+        reviewCount={product.rating?.count}
         specs={<ProductSpecs specs={product.specs} />}
         description={
           product.description ? (
