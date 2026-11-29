@@ -93,18 +93,18 @@ export function HeroView({ slides, index, onSelect, onPrev, onNext }: HeroViewPr
       >
         {slide.bg && (
           <>
-            <picture>
+            <picture className="relative -mx-5 -mt-5 block aspect-[1600/1160] lg:absolute lg:inset-0 lg:m-0 lg:aspect-auto">
               <source media="(min-width: 60rem)" srcSet={slide.bg.desktop} />
               {}
               <img
                 src={slide.bg.mobile}
-                alt=""
+                alt={slide.bgAlt ?? ""}
                 className="absolute inset-0 size-full object-cover"
               />
             </picture>
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-t from-black/85 via-black/45 to-black/5 lg:bg-linear-to-l lg:from-black/80 lg:via-black/50 lg:to-transparent"
+              className="absolute inset-0 hidden lg:block lg:bg-linear-to-l lg:from-black/80 lg:via-black/50 lg:to-transparent"
             />
           </>
         )}
@@ -115,19 +115,21 @@ export function HeroView({ slides, index, onSelect, onPrev, onNext }: HeroViewPr
           >
             <span
               className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium lg:px-4 lg:py-2 lg:text-sm ${
-                onImg ? "bg-black/45 text-white" : "bg-surface-2 text-fg-secondary"
+                onImg
+                  ? "bg-surface-2 text-fg-secondary lg:bg-black/45 lg:text-white"
+                  : "bg-surface-2 text-fg-secondary"
               }`}
             >
               <span className="size-2 rounded-full" style={{ background: slide.disc }} />
               {slide.eyebrow}
             </span>
             <h2
-              className={`text-[28px] leading-normal font-extrabold lg:text-[46px] lg:leading-[1.45] ${onImg ? "text-white" : ""}`}
+              className={`text-[28px] leading-normal font-extrabold lg:text-[46px] lg:leading-[1.45] ${onImg ? "lg:text-white" : ""}`}
             >
               {slide.title}
             </h2>
             <p
-              className={`max-w-110 text-[15px] leading-8 lg:text-[17px] lg:leading-9 ${onImg ? "text-white/85" : "text-fg-secondary"}`}
+              className={`max-w-110 text-[15px] leading-8 lg:text-[17px] lg:leading-9 ${onImg ? "text-fg-secondary lg:text-white/85" : "text-fg-secondary"}`}
             >
               {slide.sub}
             </p>
@@ -143,7 +145,9 @@ export function HeroView({ slides, index, onSelect, onPrev, onNext }: HeroViewPr
               <Link
                 href={t.secondaryHref}
                 className={`${ctaBase} hidden border font-medium lg:inline-flex ${
-                  onImg ? "border-white/40 text-white" : "border-line text-fg"
+                  onImg
+                    ? "border-line text-fg lg:border-white/40 lg:text-white"
+                    : "border-line text-fg"
                 } ${focus}`}
               >
                 {t.secondaryCta}
@@ -154,7 +158,7 @@ export function HeroView({ slides, index, onSelect, onPrev, onNext }: HeroViewPr
           {slide.bg ? (
             <div
               aria-hidden="true"
-              className="order-first min-h-57 flex-1 lg:order-none lg:min-h-85"
+              className="hidden lg:order-none lg:block lg:min-h-85 lg:flex-1"
             />
           ) : (
             <div className="relative order-first flex min-h-57 flex-1 items-center justify-center lg:order-none lg:min-h-85">

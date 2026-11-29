@@ -100,3 +100,11 @@ export const ReceiptIcon = (props: IconProps) => (
     <path d="M9 8h6M9 12h6" />
   </Icon>
 );
+
+/** تنظیمات سایت */
+export const SettingsIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="12" cy="12" r="3" />
+    <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
+  </Icon>
+);

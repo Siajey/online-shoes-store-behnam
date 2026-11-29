@@ -27,5 +27,6 @@ export const adminCopy = {
     coupons: "کوپن‌ها",
     orders: "سفارش‌ها",
     users: "کاربران",
+    settings: "تنظیمات سایت",
   },
 } as const;

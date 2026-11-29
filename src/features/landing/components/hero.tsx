@@ -1,18 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { activeSlides, stepIndex } from "../hero-slides";
+import { activeSlides, stepIndex, type HeroSlide } from "../hero-slides";
 import { HeroView } from "./hero-view";
 
-const SLIDES = activeSlides();
+const DEFAULT_SLIDES = activeSlides();
 
-/** هیرو صفحه‌ی اصلی: اسلایدر بنر + دو کارت پیشنهاد. اسلایدها از hero-slides.ts می‌آیند. */
-export function Hero() {
+/**
+ * هیرو صفحه‌ی اصلی: اسلایدر بنر + دو کارت پیشنهاد.
+ * اسلایدها پیش‌فرض از hero-slides.ts می‌آیند؛ HeroSection می‌تواند با تصویر تنظیمات سایت آن را بدهد.
+ */
+export function Hero({ slides = DEFAULT_SLIDES }: { slides?: readonly HeroSlide[] }) {
   const [index, setIndex] = useState(0);
-  const step = (delta: number) => setIndex((i) => stepIndex(i, delta, SLIDES.length));
+  const step = (delta: number) => setIndex((i) => stepIndex(i, delta, slides.length));
   return (
     <HeroView
-      slides={SLIDES}
+      slides={slides}
       index={index}
       onSelect={setIndex}
       onPrev={() => step(-1)}

@@ -21,6 +21,8 @@ export type HeroSlide = {
    * مسیر در public، مثلاً /hero/nike-desktop.webp. اگر نباشد، کفش برداری نشان داده می‌شود.
    */
   bg?: { desktop: string; mobile: string };
+  /** متن جایگزین عکس پس‌زمینه (از تنظیمات سایت)؛ نبودنش یعنی عکس تزئینی است. */
+  bgAlt?: string;
   /** false: اسلاید ساخته شده ولی نمایش داده نمی‌شود (مثلاً تا وقتی کمپین واقعی نیست). */
   active: boolean;
 };
