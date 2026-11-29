@@ -2,7 +2,7 @@ import { api, type Page } from "@/lib/api";
 import { isApiRequestError } from "@/lib/api/errors";
 import { fetchCategories } from "@/features/categories/api";
 import type { Category } from "@/features/categories/types";
-import type { CatalogFiltersDto, ProductDetailDto, ProductsPageDto } from "./dto";
+import type { CatalogFiltersDto, ProductDetailDto, ProductsPageDto, ProductTagDto } from "./dto";
 import { COLOR_ATTRIBUTE, SIZE_ATTRIBUTE, isColorAttribute, isSizeAttribute } from "./colors";
 import { attributesParam, type ProductSort } from "./filters";
 import { toProduct, toProductDetail, type CategoryLookup } from "./mappers";
@@ -18,6 +18,9 @@ export type ProductListParams = {
   minPrice?: number;
   maxPrice?: number;
   inStock?: boolean;
+  /** حداقل میانگین امتیاز (۱ تا ۵) */
+  minRating?: number;
+  tag?: ProductTagDto;
   /** شناسه‌ی برند (از facets) */
   brandId?: string;
   /** رنگ‌ها و سایزهای انتخاب‌شده؛ نام ویژگی از facets می‌آید و پیش‌فرضش «رنگ» و «سایز» است */
@@ -34,6 +37,8 @@ export const MIN_SEARCH_LENGTH = 2;
 const SORT_PARAM: Record<ProductSort, string> = {
   "price-asc": "minPrice:asc",
   "price-desc": "minPrice:desc",
+  "rating-desc": "rating:desc,createdAt:desc",
+  "reviews-desc": "reviewCount:desc,createdAt:desc",
 };
 const DEFAULT_SORT = "createdAt:desc";
 
@@ -83,6 +88,8 @@ export async function fetchProducts(
       maxPrice: params.maxPrice,
       inStock: params.inStock ? true : undefined,
       brandId: params.brandId,
+      minRating: params.minRating,
+      tag: params.tag,
       attributes: attributesParam({
         [params.colorAttribute ?? COLOR_ATTRIBUTE]: params.colors,
         [params.sizeAttribute ?? SIZE_ATTRIBUTE]: params.sizes,

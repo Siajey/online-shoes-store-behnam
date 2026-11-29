@@ -1,10 +1,21 @@
 import { toEnglishDigits } from "@/lib/format";
+import type { ProductTagDto } from "./dto";
 
 export type RawSearchParams = Record<string, string | string[] | undefined>;
 
 /** ترتیب نمایش. نبودن sort یعنی پیش‌فرض (تازه‌ترین). ☐ نام و مقدارها با Swagger تطبیق داده شود. */
-export const SORTS = ["price-asc", "price-desc"] as const;
+export const SORTS = ["price-asc", "price-desc", "rating-desc", "reviews-desc"] as const;
 export type ProductSort = (typeof SORTS)[number];
+
+/** برچسب‌های محصول که بک‌اند فیلتر می‌کند. */
+export const PRODUCT_TAGS = [
+  "best_seller",
+  "popular",
+  "newest",
+] as const satisfies readonly ProductTagDto[];
+
+/** حداقل امتیازهایی که در فیلتر پیشنهاد می‌شود (بک‌اند ۱ تا ۵ می‌پذیرد). */
+export const MIN_RATING_OPTIONS = [4, 3, 2] as const;
 
 export type ProductFilters = {
   /** slug دسته‌بندی */
@@ -16,6 +27,9 @@ export type ProductFilters = {
   minPrice?: number;
   maxPrice?: number;
   inStock?: boolean;
+  /** حداقل میانگین امتیاز، عدد صحیح ۱ تا ۵ */
+  minRating?: number;
+  tag?: ProductTagDto;
   /** مقدارهای رنگ انتخاب‌شده (چندتایی) */
   colors?: string[];
   /** مقدارهای سایز انتخاب‌شده (چندتایی) */
@@ -57,6 +71,12 @@ function parseMulti(value: string | string[] | undefined): string[] | undefined 
   return list.length > 0 ? list.slice(0, MAX_MULTI) : undefined;
 }
 
+function parseMinRating(value: string | undefined): number | undefined {
+  if (!value) return undefined;
+  const digits = toEnglishDigits(value).trim();
+  return /^[1-5]$/.test(digits) ? Number(digits) : undefined;
+}
+
 function parsePage(value: string | undefined): number | undefined {
   if (!value) return undefined;
   const digits = toEnglishDigits(value).trim();
@@ -87,6 +107,8 @@ export function parseProductFilters(raw: RawSearchParams): ProductFilters {
     minPrice,
     maxPrice,
     inStock: first(raw.inStock) === "1" ? true : undefined,
+    minRating: parseMinRating(first(raw.minRating)),
+    tag: PRODUCT_TAGS.find((t) => t === first(raw.tag)),
   };
 }
 
@@ -98,6 +120,8 @@ export function activeFilterCount(f: ProductFilters): number {
     f.colors?.length,
     f.sizes?.length,
     f.brand,
+    f.minRating,
+    f.tag,
   ].filter(Boolean).length;
 }
 
@@ -121,6 +145,8 @@ export function filterFields(
   add("maxPrice", f.maxPrice);
   if (f.inStock) add("inStock", "1");
   add("brand", f.brand);
+  add("minRating", f.minRating);
+  add("tag", f.tag);
   for (const c of f.colors ?? []) add("color", c);
   for (const s of f.sizes ?? []) add("size", s);
   return out;

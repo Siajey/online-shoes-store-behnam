@@ -25,6 +25,8 @@ export type Product = {
   discountLabel?: string;
   /** برچسب اصلی مثل «پرفروش» */
   tag?: string;
+  /** میانگین و تعداد نظرها (meta.rating)؛ اگر بک‌اند نفرستد نیست. */
+  rating?: { average: number; count: number };
   imageUrl?: string;
   available: boolean;
   categoryName?: string;

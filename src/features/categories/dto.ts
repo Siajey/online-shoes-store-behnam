@@ -6,8 +6,9 @@ export type CategoryDto = {
   id: string;
   name: string;
   slug: string;
-  /** در API ماژول محصول وجود ندارد */
+  /** نام قدیمی تصویر؛ بک‌اند حالا imageUrl می‌دهد. */
   image?: string | null;
+  imageUrl?: string | null;
   parentId?: string | null;
   children?: CategoryDto[];
 };

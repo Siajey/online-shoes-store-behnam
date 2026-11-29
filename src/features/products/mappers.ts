@@ -97,6 +97,9 @@ export function toProduct(dto: ProductListItemDto, categories?: CategoryLookup):
     name: dto.name,
     ...pricingOf(dto),
     tag: tagOf(dto.meta?.tags),
+    rating: dto.meta?.rating
+      ? { average: dto.meta.rating.average, count: dto.meta.rating.count }
+      : undefined,
     imageUrl: imageUrlOf(dto.primaryImage),
     available: dto.inStock && dto.minPrice !== null,
     colors: colorsOf(dto.options),

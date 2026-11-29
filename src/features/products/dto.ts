@@ -7,9 +7,14 @@ export type ProductImageDto = { fileKey: string; url?: string; altText: string |
 
 export type ProductTagDto = "newest" | "best_seller" | "popular";
 
+/** خلاصه‌ی امتیاز؛ بدون نظر { average: 0, count: 0 }. */
+export type ProductRatingDto = { average: number; count: number };
+
 /** قیمت‌های اصلی و نهایی (بعد از تخفیف) و برچسب‌ها؛ مبلغ‌ها تومان‌اند. */
 export type ProductMetaDto = {
   tags: ProductTagDto[];
+  /** در پاسخ‌های قدیمی‌تر ممکن است نباشد. */
+  rating?: ProductRatingDto;
   pricing: {
     minPrice: number | null;
     maxPrice: number | null;
