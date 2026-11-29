@@ -20,7 +20,7 @@ export function SearchBar({ defaultValue, hidden = [], clearHref, minLength, cla
   return (
     <form action="/products" role="search" className={cn("w-full", className)}>
       {hidden.map((h) => (
-        <input key={h.name} type="hidden" name={h.name} value={h.value} />
+        <input key={`${h.name}=${h.value}`} type="hidden" name={h.name} value={h.value} />
       ))}
       <label className="bg-surface text-fg-muted focus-within:outline-brand flex h-12 items-center gap-3 rounded-full px-4 focus-within:outline-2">
         <SearchIcon className="size-5 shrink-0" />

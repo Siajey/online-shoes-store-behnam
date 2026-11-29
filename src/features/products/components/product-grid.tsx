@@ -55,6 +55,7 @@ export function ProductGrid({
           discountLabel={product.discountLabel}
           tag={product.tag}
           colors={product.colors}
+          rating={product.rating}
           unavailable={!product.available}
           favourite={favouriteIds.has(product.id)}
           onToggleFavourite={() => toggleFavourite(product)}

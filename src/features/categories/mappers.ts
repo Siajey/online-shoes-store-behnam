@@ -6,7 +6,7 @@ export function toCategory(dto: CategoryDto): Category {
     id: dto.id,
     name: dto.name,
     slug: dto.slug,
-    imageUrl: dto.image || undefined,
+    imageUrl: dto.imageUrl || dto.image || undefined,
     children: (dto.children ?? []).map(toCategory),
   };
 }

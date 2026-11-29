@@ -6,10 +6,26 @@ import { cn } from "@/lib/cn";
 import { formatPrice, toPersianDigits } from "@/lib/format";
 import { colorHex } from "../colors";
 import { productCopy as t } from "../copy";
-import { activeFilterCount, filterFields, productsHref, type ProductFilters } from "../filters";
+import {
+  MIN_RATING_OPTIONS,
+  PRODUCT_TAGS,
+  activeFilterCount,
+  filterFields,
+  productsHref,
+  type ProductFilters,
+} from "../filters";
 import type { CatalogFacets } from "../types";
 
-const FORM_OWNED = ["minPrice", "maxPrice", "inStock", "brand", "color", "size"] as const;
+const FORM_OWNED = [
+  "minPrice",
+  "maxPrice",
+  "inStock",
+  "brand",
+  "color",
+  "size",
+  "minRating",
+  "tag",
+] as const;
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -81,6 +97,56 @@ export function ProductsFilterForm({
         />
         {t.inStockOnly}
       </label>
+
+      <Group title={t.ratingTitle}>
+        <label className={rowClass}>
+          <input
+            type="radio"
+            name="minRating"
+            value=""
+            defaultChecked={!filters.minRating}
+            className={boxClass}
+          />
+          {t.anyRating}
+        </label>
+        {MIN_RATING_OPTIONS.map((n) => (
+          <label key={n} className={rowClass}>
+            <input
+              type="radio"
+              name="minRating"
+              value={n}
+              defaultChecked={filters.minRating === n}
+              className={boxClass}
+            />
+            {t.minRatingOption(toPersianDigits(n))}
+          </label>
+        ))}
+      </Group>
+
+      <Group title={t.tagTitle}>
+        <label className={rowClass}>
+          <input
+            type="radio"
+            name="tag"
+            value=""
+            defaultChecked={!filters.tag}
+            className={boxClass}
+          />
+          {t.anyTag}
+        </label>
+        {PRODUCT_TAGS.map((tag) => (
+          <label key={tag} className={rowClass}>
+            <input
+              type="radio"
+              name="tag"
+              value={tag}
+              defaultChecked={filters.tag === tag}
+              className={boxClass}
+            />
+            {t.tags[tag]}
+          </label>
+        ))}
+      </Group>
 
       {facets && facets.brands.length > 0 && (
         <Group title={t.brandTitle}>
@@ -168,6 +234,8 @@ export function ProductsFilterForm({
               maxPrice: undefined,
               inStock: undefined,
               brand: undefined,
+              minRating: undefined,
+              tag: undefined,
               colors: undefined,
               sizes: undefined,
             })}

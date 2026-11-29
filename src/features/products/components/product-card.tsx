@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { siteConfig } from "@/config/site";
+import { RatingStars } from "@/features/reviews/components/rating-stars";
 import { cn } from "@/lib/cn";
 import { formatPrice, toPersianDigits } from "@/lib/format";
 import { MAX_CARD_COLORS, colorHex } from "../colors";
@@ -25,6 +26,8 @@ export type ProductCardProps = {
   image?: ReactNode;
   /** نام رنگ‌های موجود؛ فقط ۳ رنگ اول نمایش داده می‌شود و بقیه در صفحه‌ی محصول است. */
   colors?: readonly string[];
+  /** میانگین و تعداد نظرها؛ بدون نظر (count صفر) چیزی نشان داده نمی‌شود. */
+  rating?: { average: number; count: number };
   /** ناموجود بودن: دکمه‌ی سبد غیرفعال و نشان «ناموجود» نمایش داده می‌شود. */
   unavailable?: boolean;
   favourite?: boolean;
@@ -44,6 +47,7 @@ export function ProductCard({
   tag,
   image,
   colors,
+  rating,
   unavailable = false,
   favourite = false,
   onToggleFavourite,
@@ -110,6 +114,14 @@ export function ProductCard({
       </Link>
 
       {colors && colors.length > 0 && <ColorDots colors={colors} />}
+
+      {rating && rating.count > 0 && (
+        <div className="text-fg-muted flex items-center gap-1.5 text-xs">
+          <RatingStars value={rating.average} starClassName="size-3.5" />
+          <span>{toPersianDigits(rating.average.toFixed(1))}</span>
+          <span>({toPersianDigits(rating.count)})</span>
+        </div>
+      )}
 
       <div className="flex items-end justify-between gap-2">
         <div className="flex min-w-0 flex-col">
