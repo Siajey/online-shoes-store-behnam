@@ -6,6 +6,7 @@ import { CategorySection } from "@/features/categories/components/category-secti
 import { WelcomeGate } from "@/features/welcome/components/welcome-gate";
 import { Benefits } from "@/features/landing/components/benefits";
 import { Hero } from "@/features/landing/components/hero";
+import { HeroSection } from "@/features/landing/components/hero-section";
 import { NewsletterSection } from "@/features/landing/components/newsletter-section";
 import { OfferBanner } from "@/features/landing/components/offer-banner";
 import { landingCopy } from "@/features/landing/copy";
@@ -22,7 +23,9 @@ export default function Home() {
       <div className="mx-auto w-full max-w-300 px-4 pt-2 lg:hidden">
         <SearchBar minLength={MIN_SEARCH_LENGTH} />
       </div>
-      <Hero />
+      <Suspense fallback={<Hero />}>
+        <HeroSection />
+      </Suspense>
       <Benefits />
 
       <section id="categories" className={`${sectionClass} scroll-mt-4`}>

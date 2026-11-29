@@ -11,6 +11,7 @@ import {
   ExitIcon,
   PercentIcon,
   ReceiptIcon,
+  SettingsIcon,
   TagIcon,
   TicketIcon,
   UsersIcon,
@@ -30,6 +31,7 @@ const ITEMS: readonly Item[] = [
   { href: "/admin/coupons", label: adminCopy.nav.coupons, Icon: TicketIcon },
   { href: "/admin/orders", label: adminCopy.nav.orders, Icon: ReceiptIcon },
   { href: "/admin/users", label: adminCopy.nav.users, Icon: UsersIcon },
+  { href: "/admin/settings", label: adminCopy.nav.settings, Icon: SettingsIcon },
 ];
 
 const base =
