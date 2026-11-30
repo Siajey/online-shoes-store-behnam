@@ -13,6 +13,7 @@ import {
   ReceiptIcon,
   SettingsIcon,
   TagIcon,
+  TruckIcon,
   TicketIcon,
   UsersIcon,
 } from "./admin-icons";
@@ -29,6 +30,7 @@ const ITEMS: readonly Item[] = [
   { href: "/admin/brands", label: adminCopy.nav.brands, Icon: BadgeIcon },
   { href: "/admin/discounts", label: adminCopy.nav.discounts, Icon: PercentIcon },
   { href: "/admin/coupons", label: adminCopy.nav.coupons, Icon: TicketIcon },
+  { href: "/admin/shipping", label: adminCopy.nav.shipping, Icon: TruckIcon },
   { href: "/admin/orders", label: adminCopy.nav.orders, Icon: ReceiptIcon },
   { href: "/admin/users", label: adminCopy.nav.users, Icon: UsersIcon },
   { href: "/admin/settings", label: adminCopy.nav.settings, Icon: SettingsIcon },

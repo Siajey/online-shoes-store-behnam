@@ -93,6 +93,16 @@ export const TicketIcon = (props: IconProps) => (
   </Icon>
 );
 
+/** روش‌های ارسال */
+export const TruckIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M3 6h11v10H3V6Z" />
+    <path d="M14 10h4l3 3v3h-7v-6Z" />
+    <circle cx="7.5" cy="17.5" r="1.8" />
+    <circle cx="17.5" cy="17.5" r="1.8" />
+  </Icon>
+);
+
 /** سفارش‌ها */
 export const ReceiptIcon = (props: IconProps) => (
   <Icon {...props}>
