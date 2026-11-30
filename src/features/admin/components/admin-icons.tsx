@@ -103,6 +103,14 @@ export const TruckIcon = (props: IconProps) => (
   </Icon>
 );
 
+/** نظرات */
+export const ChatIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M4 5h16v11H9l-5 4V5Z" />
+    <path d="M8 9.5h8M8 12.5h5" />
+  </Icon>
+);
+
 /** سفارش‌ها */
 export const ReceiptIcon = (props: IconProps) => (
   <Icon {...props}>
