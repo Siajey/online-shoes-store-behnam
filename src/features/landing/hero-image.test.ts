@@ -1,33 +1,47 @@
 import { describe, expect, it } from "vitest";
-import { withHeroImage } from "./hero-image";
+import type { SiteSettings } from "@/features/settings/types";
+import { heroSlidesFrom } from "./hero-image";
 import { activeSlides } from "./hero-slides";
 
-const slides = activeSlides();
+const fallback = activeSlides();
+const settings = (n: number): SiteSettings => ({
+  hero: {
+    slides: Array.from({ length: n }, (_, i) => ({
+      id: `s${i}`,
+      imageUrl: `https://cdn.test/${i}.webp`,
+      altText: i === 0 ? "حراج" : null,
+      title: `عنوان ${i}`,
+      subtitle: i === 0 ? "زیر" : null,
+      ctaLabel: i === 0 ? "خرید" : null,
+      ctaHref: i === 0 ? "/products" : null,
+    })),
+  },
+});
 
-describe("withHeroImage", () => {
-  it("بدون تصویر اسلایدها را عوض نمی‌کند", () => {
-    expect(withHeroImage(slides, null)).toEqual(slides);
-    expect(withHeroImage(slides, { imageUrl: null, altText: "x" })).toEqual(slides);
+describe("heroSlidesFrom", () => {
+  it("بدون تنظیمات یا بدون اسلاید، پیش‌فرض را برمی‌گرداند", () => {
+    expect(heroSlidesFrom(null, fallback)).toEqual(fallback);
+    expect(heroSlidesFrom(settings(0), fallback)).toEqual(fallback);
   });
-
-  it("تصویر را پس‌زمینه‌ی اسلاید اول می‌کند و بقیه را نگه می‌دارد", () => {
-    const out = withHeroImage(slides, { imageUrl: "https://cdn.test/h.webp", altText: "حراج" });
-    expect(out).toHaveLength(slides.length);
-    expect(out[0].bg).toEqual({
-      desktop: "https://cdn.test/h.webp",
-      mobile: "https://cdn.test/h.webp",
+  it("اسلایدهای سرور را به ترتیب نمایش می‌دهد", () => {
+    const out = heroSlidesFrom(settings(3), fallback);
+    expect(out.map((s) => s.id)).toEqual(["s0", "s1", "s2"]);
+    expect(out[0]).toMatchObject({
+      title: "عنوان 0",
+      sub: "زیر",
+      cta: "خرید",
+      href: "/products",
+      bgAlt: "حراج",
+      bg: { desktop: "https://cdn.test/0.webp", mobile: "https://cdn.test/0.webp" },
     });
-    expect(out[0].bgAlt).toBe("حراج");
-    expect(out[0].title).toBe(slides[0].title);
-    expect(out[1]).toEqual(slides[1]);
   });
-
-  it("ورودی را تغییر نمی‌دهد", () => {
-    withHeroImage(slides, { imageUrl: "https://cdn.test/h.webp", altText: null });
-    expect(slides[0].bg).toBeUndefined();
+  it("فیلد اختیاری خالی رشته‌ی خالی می‌شود و بدون متن جایگزین تزئینی است", () => {
+    const s = heroSlidesFrom(settings(3), fallback)[1];
+    expect([s.eyebrow, s.sub, s.cta, s.href]).toEqual(["", "", "", ""]);
+    expect(s.bgAlt).toBeUndefined();
   });
-
-  it("بدون اسلاید خالی برمی‌گردد", () => {
-    expect(withHeroImage([], { imageUrl: "https://cdn.test/h.webp", altText: null })).toEqual([]);
+  it("ورودی پیش‌فرض را تغییر نمی‌دهد", () => {
+    heroSlidesFrom(settings(3), fallback);
+    expect(fallback[0].bg).toBeUndefined();
   });
 });
