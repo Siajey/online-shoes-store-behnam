@@ -27,6 +27,7 @@ export const adminCopy = {
     coupons: "کوپن‌ها",
     orders: "سفارش‌ها",
     shipping: "روش‌های ارسال",
+    reviews: "نظرات",
     users: "کاربران",
     settings: "تنظیمات سایت",
   },

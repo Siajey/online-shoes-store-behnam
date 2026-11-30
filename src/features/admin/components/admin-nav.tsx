@@ -8,6 +8,7 @@ import { adminCopy } from "../copy";
 import {
   BadgeIcon,
   BoxIcon,
+  ChatIcon,
   ExitIcon,
   PercentIcon,
   ReceiptIcon,
@@ -32,6 +33,7 @@ const ITEMS: readonly Item[] = [
   { href: "/admin/coupons", label: adminCopy.nav.coupons, Icon: TicketIcon },
   { href: "/admin/shipping", label: adminCopy.nav.shipping, Icon: TruckIcon },
   { href: "/admin/orders", label: adminCopy.nav.orders, Icon: ReceiptIcon },
+  { href: "/admin/reviews", label: adminCopy.nav.reviews, Icon: ChatIcon },
   { href: "/admin/users", label: adminCopy.nav.users, Icon: UsersIcon },
   { href: "/admin/settings", label: adminCopy.nav.settings, Icon: SettingsIcon },
 ];
