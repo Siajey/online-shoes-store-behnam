@@ -3,12 +3,13 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { StateMessage } from "@/components/ui/state-message";
-import { isApiRequestError } from "@/lib/api/errors";
+import { resolveImageKey, taxonomyErrorMessage } from "../image-upload";
 import { createBrand, deleteBrand, fetchAdminBrands, updateBrand } from "../api";
 import { taxonomyCopy as t } from "../copy";
 import type { AdminBrand, BrandInput } from "../types";
 import { validateBrand, type Errors } from "../validation";
 import { BrandForm, BrandList } from "./brand-views";
+import { useImageChoice } from "./use-image-choice";
 
 type List =
   | { status: "loading" }
@@ -16,8 +17,8 @@ type List =
   | { status: "ready"; items: AdminBrand[] };
 type Mode = { kind: "list" } | { kind: "add" } | { kind: "edit"; id: string };
 
-const EMPTY: BrandInput = { name: "", slug: "", logoKey: "" };
-const messageOf = (e: unknown, fallback: string) => (isApiRequestError(e) ? e.message : fallback);
+const EMPTY: BrandInput = { name: "", slug: "" };
+const messageOf = taxonomyErrorMessage;
 
 export function BrandsContent() {
   const [list, setList] = useState<List>({ status: "loading" });
@@ -31,6 +32,12 @@ export function BrandsContent() {
   const [actionError, setActionError] = useState<string>();
   const [reloadKey, setReloadKey] = useState(0);
   const reload = () => setReloadKey((k) => k + 1);
+  const logo = useImageChoice("brand_logo");
+  const cover = useImageChoice("brand_cover");
+  const [editingUrls, setEditingUrls] = useState<{ logo: string | null; cover: string | null }>({
+    logo: null,
+    cover: null,
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -46,7 +53,14 @@ export function BrandsContent() {
     };
   }, [reloadKey]);
 
-  function openForm(next: Mode, initial: BrandInput) {
+  function openForm(
+    next: Mode,
+    initial: BrandInput,
+    urls: { logo: string | null; cover: string | null } = { logo: null, cover: null },
+  ) {
+    logo.reset();
+    cover.reset();
+    setEditingUrls(urls);
     setMode(next);
     setValues(initial);
     setErrors({});
@@ -65,8 +79,16 @@ export function BrandsContent() {
     setFormError(undefined);
     setPending(true);
     try {
-      if (mode.kind === "edit") await updateBrand(mode.id, result.value);
-      else await createBrand(result.value);
+      // اول آپلود تصویرها؛ فقط بعد از موفقیت هر دو، برند ذخیره می‌شود.
+      const logoKey = await resolveImageKey("brand_logo", logo.choice);
+      const imageKey = await resolveImageKey("brand_cover", cover.choice);
+      const body = {
+        ...result.value,
+        ...(logoKey === undefined ? {} : { logoKey }),
+        ...(imageKey === undefined ? {} : { imageKey }),
+      };
+      if (mode.kind === "edit") await updateBrand(mode.id, body);
+      else await createBrand(body);
       setMode({ kind: "list" });
       reload();
     } catch (e) {
@@ -128,6 +150,8 @@ export function BrandsContent() {
           errors={errors}
           formError={formError}
           pending={pending}
+          logo={logo.slot(editingUrls.logo)}
+          cover={cover.slot(editingUrls.cover)}
           onChange={setValues}
           onSubmit={() => void submit()}
           onCancel={() => setMode({ kind: "list" })}
@@ -142,7 +166,8 @@ export function BrandsContent() {
             onEdit={(b) =>
               openForm(
                 { kind: "edit", id: b.id },
-                { name: b.name, slug: b.slug, logoKey: b.logoKey ?? "" },
+                { name: b.name, slug: b.slug },
+                { logo: b.logoUrl, cover: b.imageUrl },
               )
             }
             onAskDelete={setConfirmingId}

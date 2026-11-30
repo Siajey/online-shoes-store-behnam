@@ -4,12 +4,40 @@ import type { AdminBrand, AdminCategory } from "../types";
 import { BrandForm, BrandList } from "./brand-views";
 import { CategoryForm, CategoryList } from "./category-views";
 import { toCategoryRows } from "../tree";
+import type { ImageSlot } from "./image-field";
 
 const noop = () => {};
 const cats: AdminCategory[] = [
-  { id: "a", name: "مردانه", slug: "men", parentId: null, sortOrder: 0 },
-  { id: "b", name: "اسپرت", slug: "sport", parentId: "a", sortOrder: 0 },
+  {
+    id: "a",
+    name: "مردانه",
+    slug: "men",
+    parentId: null,
+    sortOrder: 0,
+    imageKey: null,
+    imageUrl: null,
+  },
+  {
+    id: "b",
+    name: "اسپرت",
+    slug: "sport",
+    parentId: "a",
+    sortOrder: 0,
+    imageKey: null,
+    imageUrl: null,
+  },
 ];
+const slot = (over: Partial<ImageSlot> = {}): ImageSlot => ({
+  currentUrl: null,
+  removed: false,
+  pending: null,
+  problem: null,
+  onPick: noop,
+  onClear: noop,
+  onRemove: noop,
+  onUndoRemove: noop,
+  ...over,
+});
 const list = {
   confirmingId: null,
   busyId: null,
@@ -42,6 +70,7 @@ describe("CategoryForm", () => {
     errors: {},
     pending: false,
     categories: cats,
+    image: slot(),
     onChange: noop,
     onSubmit: noop,
     onCancel: noop,
@@ -75,22 +104,58 @@ describe("CategoryForm", () => {
 });
 
 describe("Brand views", () => {
-  const brands: AdminBrand[] = [{ id: "1", name: "نایک", slug: "nike", logoKey: null }];
-  it("فهرست و فرم", () => {
-    expect(renderToStaticMarkup(<BrandList {...list} brands={[]} />)).toContain("هنوز برندی");
-    expect(renderToStaticMarkup(<BrandList {...list} brands={brands} />)).toContain("نایک");
-    const out = renderToStaticMarkup(
+  const brand = (over: Partial<AdminBrand> = {}): AdminBrand => ({
+    id: "1",
+    name: "نایک",
+    slug: "nike",
+    logoKey: null,
+    logoUrl: null,
+    imageKey: null,
+    imageUrl: null,
+    ...over,
+  });
+  const form = (over = {}) =>
+    renderToStaticMarkup(
       <BrandForm
         editingId={null}
-        values={{ name: "", slug: "", logoKey: "" }}
-        errors={{ logoKey: "tooLong" }}
+        values={{ name: "", slug: "" }}
+        errors={{}}
         pending={false}
+        logo={slot()}
+        cover={slot()}
         onChange={noop}
         onSubmit={noop}
         onCancel={noop}
+        {...over}
       />,
     );
-    expect(out).toContain("کلید لوگو");
+  it("فهرست: خالی، نام و لوگو", () => {
+    expect(renderToStaticMarkup(<BrandList {...list} brands={[]} />)).toContain("هنوز برندی");
+    expect(renderToStaticMarkup(<BrandList {...list} brands={[brand()]} />)).toContain("نایک");
+    expect(
+      renderToStaticMarkup(
+        <BrandList {...list} brands={[brand({ logoUrl: "https://cdn.test/l.png" })]} />,
+      ),
+    ).toContain('src="https://cdn.test/l.png"');
+  });
+  it("فرم: دو فیلد تصویر و خطا", () => {
+    const out = form({ errors: { name: "tooLong" } });
+    expect(out).toContain("لوگوی برند");
+    expect(out).toContain("تصویر کاور برند");
     expect(out).toContain("متن بیش از حد مجاز است.");
+    expect(out).toContain('accept="image/png,image/webp"');
+  });
+  it("فرم با تصویر فعلی و انتخاب‌شده", () => {
+    const out = form({
+      logo: slot({ currentUrl: "https://cdn.test/l.png" }),
+      cover: slot({
+        pending: { name: "c.webp", previewUrl: "blob:x" },
+        problem: "نوع فایل مجاز نیست.",
+      }),
+    });
+    expect(out).toContain('src="https://cdn.test/l.png"');
+    expect(out).toContain('src="blob:x"');
+    expect(out).toContain("c.webp");
+    expect(out).toContain("نوع فایل مجاز نیست.");
   });
 });

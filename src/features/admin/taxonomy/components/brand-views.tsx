@@ -4,6 +4,7 @@ import { StateMessage } from "@/components/ui/state-message";
 import { taxonomyCopy as t } from "../copy";
 import type { AdminBrand, BrandInput } from "../types";
 import type { Errors } from "../validation";
+import { ImageField, type ImageSlot } from "./image-field";
 import { RowActions } from "./row-actions";
 
 const b = t.brands;
@@ -35,10 +36,20 @@ export function BrandList({
           key={brand.id}
           className="rounded-card bg-surface flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
         >
-          <div className="min-w-0">
-            <div className="font-medium">{brand.name}</div>
-            <div dir="ltr" className="text-fg-muted mt-1 text-start text-xs">
-              {brand.slug}
+          <div className="flex min-w-0 items-center gap-3">
+            {brand.logoUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={brand.logoUrl}
+                alt=""
+                className="bg-surface-2 size-12 flex-none rounded-xl object-contain p-1"
+              />
+            )}
+            <div className="min-w-0">
+              <div className="font-medium">{brand.name}</div>
+              <div dir="ltr" className="text-fg-muted mt-1 text-start text-xs">
+                {brand.slug}
+              </div>
             </div>
           </div>
           <RowActions
@@ -62,6 +73,8 @@ export type BrandFormProps = {
   errors: Errors<BrandInput>;
   formError?: string;
   pending: boolean;
+  logo: ImageSlot;
+  cover: ImageSlot;
   onChange: (values: BrandInput) => void;
   onSubmit: () => void;
   onCancel: () => void;
@@ -73,6 +86,8 @@ export function BrandForm({
   errors,
   formError,
   pending,
+  logo,
+  cover,
   onChange,
   onSubmit,
   onCancel,
@@ -105,14 +120,8 @@ export function BrandForm({
         error={message("slug")}
         onChange={(e) => onChange({ ...values, slug: e.target.value })}
       />
-      <Input
-        label={b.logoKey}
-        hint={b.logoHint}
-        ltr
-        value={values.logoKey}
-        error={message("logoKey")}
-        onChange={(e) => onChange({ ...values, logoKey: e.target.value })}
-      />
+      <ImageField kind="brand_logo" slot={logo} disabled={pending} />
+      <ImageField kind="brand_cover" slot={cover} disabled={pending} />
       {formError && <StateMessage tone="error">{formError}</StateMessage>}
       <div className="flex gap-3">
         <Button type="submit" disabled={pending}>
