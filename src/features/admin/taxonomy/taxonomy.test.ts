@@ -9,6 +9,8 @@ const cat = (id: string, parentId: string | null, name = id, sortOrder = 0): Adm
   slug: id,
   parentId,
   sortOrder,
+  imageKey: null,
+  imageUrl: null,
 });
 
 describe("validateCategory", () => {
@@ -42,15 +44,17 @@ describe("validateCategory", () => {
 });
 
 describe("validateBrand", () => {
-  it("کلید لوگوی خالی null می‌شود", () => {
-    expect(validateBrand({ name: "نایک", slug: "nike", logoKey: " " })).toEqual({
+  it("نام و slug تمیز می‌شود", () => {
+    expect(validateBrand({ name: " نایک ", slug: " Nike " })).toEqual({
       ok: true,
-      value: { name: "نایک", slug: "nike", logoKey: null },
+      value: { name: "نایک", slug: "nike" },
     });
   });
-  it("کلید لوگوی خیلی بلند خطا دارد", () => {
-    const r = validateBrand({ name: "نایک", slug: "nike", logoKey: "x".repeat(256) });
-    expect(r).toEqual({ ok: false, errors: { logoKey: "tooLong" } });
+  it("خطاها", () => {
+    expect(validateBrand({ name: "", slug: "a b" })).toEqual({
+      ok: false,
+      errors: { name: "required", slug: "slug" },
+    });
   });
 });
 

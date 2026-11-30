@@ -3,7 +3,6 @@ import type { BrandInput, CategoryInput } from "./types";
 
 export const MAX_NAME = 120;
 export const MAX_SLUG = 150;
-export const MAX_LOGO_KEY = 255;
 export const MAX_SORT_ORDER = 10_000;
 
 /** مثل slugSchema بک‌اند: حرف و عدد، با خط تیره بین بخش‌ها، بدون فاصله. */
@@ -46,15 +45,13 @@ export function validateCategory(raw: CategoryInput): Validation<CategoryInput, 
   return { ok: true, value: { name, slug, parentId: raw.parentId || null, sortOrder } };
 }
 
-export type BrandPayload = { name: string; slug: string; logoKey: string | null };
+export type BrandPayload = { name: string; slug: string };
 
 export function validateBrand(raw: BrandInput): Validation<BrandInput, BrandPayload> {
   const name = clean(raw.name);
   const slug = clean(raw.slug).toLowerCase();
-  const logoKey = raw.logoKey.trim();
   const errors: Errors<BrandInput> = {};
   checkNameAndSlug(name, slug, errors);
-  if (logoKey.length > MAX_LOGO_KEY) errors.logoKey = "tooLong";
   if (Object.keys(errors).length > 0) return { ok: false, errors };
-  return { ok: true, value: { name, slug, logoKey: logoKey || null } };
+  return { ok: true, value: { name, slug } };
 }

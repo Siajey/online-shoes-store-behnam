@@ -23,11 +23,29 @@ describe("دسته‌ها", () => {
   it("فهرست و نگاشت", async () => {
     vi.mocked(api.get).mockResolvedValue(
       ok([
-        { id: "1", name: "ن", slug: "n", parentId: null, sortOrder: 3, createdAt: T, updatedAt: T },
+        {
+          id: "1",
+          name: "ن",
+          slug: "n",
+          parentId: null,
+          sortOrder: 3,
+          imageKey: "categories/a.webp",
+          imageUrl: "https://cdn.test/a.webp",
+          createdAt: T,
+          updatedAt: T,
+        },
       ]) as never,
     );
     expect(await fetchAdminCategories()).toEqual([
-      { id: "1", name: "ن", slug: "n", parentId: null, sortOrder: 3 },
+      {
+        id: "1",
+        name: "ن",
+        slug: "n",
+        parentId: null,
+        sortOrder: 3,
+        imageKey: "categories/a.webp",
+        imageUrl: "https://cdn.test/a.webp",
+      },
     ]);
     expect(vi.mocked(api.get).mock.calls[0][0]).toBe("/admin/categories");
   });
@@ -62,7 +80,15 @@ describe("برندها", () => {
     vi.mocked(api.patch).mockResolvedValue(ok(dto) as never);
     vi.mocked(api.delete).mockResolvedValue(ok(null) as never);
     expect(await fetchAdminBrands()).toEqual([
-      { id: "1", name: "نایک", slug: "nike", logoKey: null },
+      {
+        id: "1",
+        name: "نایک",
+        slug: "nike",
+        logoKey: null,
+        logoUrl: null,
+        imageKey: null,
+        imageUrl: null,
+      },
     ]);
     const body = { name: "نایک", slug: "nike", logoKey: null };
     expect((await createBrand(body)).slug).toBe("nike");

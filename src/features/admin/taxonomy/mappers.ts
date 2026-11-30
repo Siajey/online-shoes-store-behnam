@@ -7,6 +7,8 @@ export const toAdminCategory = (d: AdminCategoryDto): AdminCategory => ({
   slug: d.slug,
   parentId: d.parentId ?? null,
   sortOrder: d.sortOrder ?? 0,
+  imageKey: d.imageKey ?? null,
+  imageUrl: d.imageUrl ?? null,
 });
 
 export const toAdminBrand = (d: AdminBrandDto): AdminBrand => ({
@@ -14,4 +16,7 @@ export const toAdminBrand = (d: AdminBrandDto): AdminBrand => ({
   name: d.name,
   slug: d.slug,
   logoKey: d.logoKey ?? null,
+  logoUrl: d.logoUrl ?? null,
+  imageKey: d.imageKey ?? null,
+  imageUrl: d.imageUrl ?? null,
 });

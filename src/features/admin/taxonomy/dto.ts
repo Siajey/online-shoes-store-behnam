@@ -5,6 +5,8 @@ export type AdminCategoryDto = {
   slug: string;
   parentId: string | null;
   sortOrder: number;
+  imageKey?: string | null;
+  imageUrl?: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -15,6 +17,9 @@ export type AdminBrandDto = {
   name: string;
   slug: string;
   logoKey: string | null;
+  logoUrl?: string | null;
+  imageKey?: string | null;
+  imageUrl?: string | null;
   createdAt: string;
   updatedAt: string;
 };

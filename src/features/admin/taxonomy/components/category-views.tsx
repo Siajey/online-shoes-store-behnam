@@ -7,6 +7,7 @@ import { taxonomyCopy as t } from "../copy";
 import { selfAndDescendantIds, toCategoryRows, type CategoryRow } from "../tree";
 import type { AdminCategory, CategoryInput } from "../types";
 import type { Errors } from "../validation";
+import { ImageField, type ImageSlot } from "./image-field";
 import { RowActions } from "./row-actions";
 
 const c = t.categories;
@@ -39,10 +40,20 @@ export function CategoryList({
           style={{ marginInlineStart: `${Math.min(depth, 4) * 1.5}rem` }}
           className="rounded-card bg-surface flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
         >
-          <div className="min-w-0">
-            <div className="font-medium">{category.name}</div>
-            <div className="text-fg-muted mt-1 text-xs">
-              <span dir="ltr">{category.slug}</span> · {toPersianDigits(category.sortOrder)}
+          <div className="flex min-w-0 items-center gap-3">
+            {category.imageUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={category.imageUrl}
+                alt=""
+                className="bg-surface-2 size-12 flex-none rounded-xl object-cover"
+              />
+            )}
+            <div className="min-w-0">
+              <div className="font-medium">{category.name}</div>
+              <div className="text-fg-muted mt-1 text-xs">
+                <span dir="ltr">{category.slug}</span> · {toPersianDigits(category.sortOrder)}
+              </div>
             </div>
           </div>
           <RowActions
@@ -67,6 +78,7 @@ export type CategoryFormProps = {
   formError?: string;
   pending: boolean;
   categories: readonly AdminCategory[];
+  image: ImageSlot;
   onChange: (values: CategoryInput) => void;
   onSubmit: () => void;
   onCancel: () => void;
@@ -79,6 +91,7 @@ export function CategoryForm({
   formError,
   pending,
   categories,
+  image,
   onChange,
   onSubmit,
   onCancel,
@@ -132,6 +145,7 @@ export function CategoryForm({
         error={message("sortOrder")}
         onChange={(e) => onChange({ ...values, sortOrder: e.target.value })}
       />
+      <ImageField kind="category" slot={image} disabled={pending} />
       {formError && <StateMessage tone="error">{formError}</StateMessage>}
       <div className="flex gap-3">
         <Button type="submit" disabled={pending}>

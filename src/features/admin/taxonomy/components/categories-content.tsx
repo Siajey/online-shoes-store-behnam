@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { StateMessage } from "@/components/ui/state-message";
-import { isApiRequestError } from "@/lib/api/errors";
+import { resolveImageKey, taxonomyErrorMessage } from "../image-upload";
 import { createCategory, deleteCategory, fetchAdminCategories, updateCategory } from "../api";
 import { taxonomyCopy as t } from "../copy";
 import { toCategoryRows } from "../tree";
 import type { AdminCategory, CategoryInput } from "../types";
 import { validateCategory, type Errors } from "../validation";
 import { CategoryForm, CategoryList } from "./category-views";
+import { useImageChoice } from "./use-image-choice";
 
 type List =
   | { status: "loading" }
@@ -18,7 +19,7 @@ type List =
 type Mode = { kind: "list" } | { kind: "add" } | { kind: "edit"; id: string };
 
 const EMPTY: CategoryInput = { name: "", slug: "", parentId: "", sortOrder: "" };
-const messageOf = (e: unknown, fallback: string) => (isApiRequestError(e) ? e.message : fallback);
+const messageOf = taxonomyErrorMessage;
 
 export function CategoriesContent() {
   const [list, setList] = useState<List>({ status: "loading" });
@@ -32,6 +33,8 @@ export function CategoriesContent() {
   const [actionError, setActionError] = useState<string>();
   const [reloadKey, setReloadKey] = useState(0);
   const reload = () => setReloadKey((k) => k + 1);
+  const image = useImageChoice("category");
+  const [editingImageUrl, setEditingImageUrl] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -47,7 +50,9 @@ export function CategoriesContent() {
     };
   }, [reloadKey]);
 
-  function openForm(next: Mode, initial: CategoryInput) {
+  function openForm(next: Mode, initial: CategoryInput, currentImageUrl: string | null = null) {
+    image.reset();
+    setEditingImageUrl(currentImageUrl);
     setMode(next);
     setValues(initial);
     setErrors({});
@@ -66,8 +71,11 @@ export function CategoriesContent() {
     setFormError(undefined);
     setPending(true);
     try {
-      if (mode.kind === "edit") await updateCategory(mode.id, result.value);
-      else await createCategory(result.value);
+      // اول آپلود تصویر؛ فقط بعد از موفقیتش دسته ذخیره می‌شود.
+      const imageKey = await resolveImageKey("category", image.choice);
+      const body = imageKey === undefined ? result.value : { ...result.value, imageKey };
+      if (mode.kind === "edit") await updateCategory(mode.id, body);
+      else await createCategory(body);
       setMode({ kind: "list" });
       reload();
     } catch (e) {
@@ -130,6 +138,7 @@ export function CategoriesContent() {
           formError={formError}
           pending={pending}
           categories={list.items}
+          image={image.slot(editingImageUrl)}
           onChange={setValues}
           onSubmit={() => void submit()}
           onCancel={() => setMode({ kind: "list" })}
@@ -150,6 +159,7 @@ export function CategoriesContent() {
                   parentId: cat.parentId ?? "",
                   sortOrder: String(cat.sortOrder),
                 },
+                cat.imageUrl,
               )
             }
             onAskDelete={setConfirmingId}
