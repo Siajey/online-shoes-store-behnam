@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { SearchBar } from "@/components/layout/search-bar";
+import { BrandSection } from "@/features/brands/components/brand-section";
 import { CategoryGridSkeleton } from "@/features/categories/components/category-grid";
 import { CategorySection } from "@/features/categories/components/category-section";
 import { WelcomeGate } from "@/features/welcome/components/welcome-gate";
@@ -27,6 +28,9 @@ export default function Home() {
         <HeroSection />
       </Suspense>
       <Benefits />
+      <Suspense fallback={null}>
+        <BrandSection />
+      </Suspense>
 
       <section id="categories" className={`${sectionClass} scroll-mt-4`}>
         <h2 className="text-2xl font-medium lg:text-[28px]">{landingCopy.categoriesTitle}</h2>
