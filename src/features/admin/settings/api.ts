@@ -1,20 +1,33 @@
 import { api } from "@/lib/api";
 import { putToStorage, type UploadTargetDto } from "@/features/admin/products/gallery/gallery-api";
-import type { AdminHeroDto, AdminSettingsDto, HeroUploadTargetDto } from "./dto";
-import type { HeroSettings, HeroUpdate } from "./types";
+import type { AdminSettingsDto, AdminSlideDto, HeroUploadTargetDto } from "./dto";
+import type { HeroSlideAdmin, SlideWrite } from "./types";
 
 /** نوشتن CSRF می‌خواهد؛ خواندن فقط سشن ادمین. */
 const withCsrf = { csrf: true } as const;
 
-const toHero = (dto: AdminHeroDto): HeroSettings => ({
-  imageKey: dto.imageKey ?? null,
-  imageUrl: dto.imageUrl ?? null,
-  altText: dto.altText ?? null,
-});
+/** اسلاید بدون تصویر یا عنوان قابل ویرایش نیست و کنار گذاشته می‌شود. */
+const toSlides = (dto: AdminSettingsDto | undefined): HeroSlideAdmin[] =>
+  (dto?.hero?.slides ?? []).flatMap((s: AdminSlideDto) =>
+    s.imageKey && s.imageUrl
+      ? [
+          {
+            id: s.id,
+            imageKey: s.imageKey,
+            imageUrl: s.imageUrl,
+            altText: s.altText ?? null,
+            title: s.title ?? "",
+            subtitle: s.subtitle ?? null,
+            ctaLabel: s.ctaLabel ?? null,
+            ctaHref: s.ctaHref ?? null,
+          },
+        ]
+      : [],
+  );
 
-export async function getAdminHero(signal?: AbortSignal): Promise<HeroSettings> {
+export async function getAdminSlides(signal?: AbortSignal): Promise<HeroSlideAdmin[]> {
   const { data } = await api.get<AdminSettingsDto>("/admin/settings", { signal });
-  return toHero(data.hero);
+  return toSlides(data);
 }
 
 /** آدرس و هدرهای آپلود را از سرور بگیرید؛ خودتان نسازید. */
@@ -28,7 +41,7 @@ export async function requestHeroUpload(file: { type: string; size: number }) {
 
 /**
  * آپلود مستقیم به استوریج و برگرداندن key. این تابع hero را ذخیره نمی‌کند؛
- * فقط بعد از موفقیت آپلود باید updateHero صدا زده شود.
+ * فقط بعد از موفقیت همه‌ی آپلودها باید saveHeroSlides صدا زده شود.
  */
 export async function uploadHeroImage(file: File): Promise<string> {
   const target = await requestHeroUpload(file);
@@ -45,13 +58,17 @@ export async function uploadHeroImage(file: File): Promise<string> {
   return target.key;
 }
 
-export async function updateHero(body: HeroUpdate): Promise<HeroSettings> {
-  const { data } = await api.put<AdminSettingsDto>("/admin/settings/hero", { ...withCsrf, body });
-  return toHero(data.hero);
+/** کل لیست اسلایدها را جایگزین می‌کند (۳ تا ۱۰ اسلاید)؛ ترتیب آرایه ترتیب نمایش است. */
+export async function saveHeroSlides(slides: SlideWrite[]): Promise<HeroSlideAdmin[]> {
+  const { data } = await api.put<AdminSettingsDto>("/admin/settings/hero", {
+    ...withCsrf,
+    body: { slides },
+  });
+  return toSlides(data);
 }
 
-/** تصویر و متن جایگزین را پاک می‌کند؛ تکرارش بی‌خطر است. */
-export async function removeHeroImage(): Promise<HeroSettings> {
-  const { data } = await api.delete<AdminSettingsDto>("/admin/settings/hero/image", withCsrf);
-  return toHero(data.hero);
+/** hero را خالی می‌کند (طرح پیش‌فرض سایت)؛ تصویرها پاک می‌شوند. */
+export async function resetHero(): Promise<HeroSlideAdmin[]> {
+  const { data } = await api.delete<AdminSettingsDto>("/admin/settings/hero", withCsrf);
+  return toSlides(data);
 }

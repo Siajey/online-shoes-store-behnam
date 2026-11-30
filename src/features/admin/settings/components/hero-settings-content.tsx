@@ -1,19 +1,29 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { StateMessage } from "@/components/ui/state-message";
-import { getAdminHero, removeHeroImage, updateHero, uploadHeroImage } from "../api";
+import { getAdminSlides, resetHero, saveHeroSlides, uploadHeroImage } from "../api";
 import { adminSettingsCopy as t } from "../copy";
 import { heroErrorMessage } from "../errors";
-import type { HeroSettings } from "../types";
-import { buildHeroUpdate, isAltTooLong, validateHeroFile, type HeroFileError } from "../validation";
+import type { HeroSlideAdmin, SlideDraft, TextField } from "../types";
+import {
+  buildPayload,
+  draftsChanged,
+  emptyDraft,
+  HERO_MAX_SLIDES,
+  moveItem,
+  toDraft,
+  validateHeroFile,
+  validateSlides,
+  type HeroFileError,
+} from "../validation";
 import { HeroSettingsView, type HeroSettingsViewProps } from "./hero-settings-view";
 
 type State =
   | { status: "loading" }
   | { status: "error"; message: string }
-  | { status: "ready"; hero: HeroSettings };
+  | { status: "ready"; slides: HeroSlideAdmin[] };
 
 const FILE_MESSAGES: Record<HeroFileError, string> = {
   type: t.errors.fileType,
@@ -21,23 +31,27 @@ const FILE_MESSAGES: Record<HeroFileError, string> = {
   empty: t.errors.fileEmpty,
 };
 
-/** صفحه‌ی تنظیمات سایت: تصویر hero صفحه‌ی اصلی. تصویر ذخیره‌شده تا موفقیت کامل ذخیره، دیده می‌ماند. */
+/**
+ * صفحه‌ی تنظیمات سایت: اسلایدر صفحه‌ی اصلی (۳ تا ۱۰ اسلاید).
+ * همه‌ی تغییرها در پیش‌نویس محلی می‌ماند و با یک PUT ذخیره می‌شود؛ اول آپلود تصویرهای جدید.
+ */
 export function HeroSettingsContent() {
   const [state, setState] = useState<State>({ status: "loading" });
   const [reloadKey, setReloadKey] = useState(0);
-  const [altDraft, setAltDraft] = useState<string | null>(null);
-  const [file, setFile] = useState<File | null>(null);
-  const [fileError, setFileError] = useState<string | null>(null);
+  const [drafts, setDrafts] = useState<SlideDraft[] | null>(null);
+  const [fileErrors, setFileErrors] = useState<Record<string, string>>({});
+  const [showErrors, setShowErrors] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [removing, setRemoving] = useState(false);
-  const [confirmingRemove, setConfirmingRemove] = useState(false);
+  const [resetting, setResetting] = useState(false);
+  const [confirmingReset, setConfirmingReset] = useState(false);
   const [message, setMessage] = useState<HeroSettingsViewProps["message"]>(null);
+  const previews = useRef(new Set<string>());
 
   useEffect(() => {
     let cancelled = false;
-    getAdminHero()
-      .then((hero) => {
-        if (!cancelled) setState({ status: "ready", hero });
+    getAdminSlides()
+      .then((slides) => {
+        if (!cancelled) setState({ status: "ready", slides });
       })
       .catch((e: unknown) => {
         if (!cancelled) setState({ status: "error", message: heroErrorMessage(e, t.loadError) });
@@ -47,12 +61,13 @@ export function HeroSettingsContent() {
     };
   }, [reloadKey]);
 
-  const previewUrl = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
   useEffect(() => {
-    return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-    };
-  }, [previewUrl]);
+    const urls = previews.current;
+    return () => urls.forEach((u) => URL.revokeObjectURL(u));
+  }, []);
+
+  const saved = state.status === "ready" ? state.slides : null;
+  const savedDrafts = useMemo(() => (saved ?? []).map(toDraft), [saved]);
 
   if (state.status === "loading") {
     return (
@@ -83,92 +98,126 @@ export function HeroSettingsContent() {
     );
   }
 
-  const { hero } = state;
-  const altText = altDraft ?? hero.altText ?? "";
-  const altTooLong = isAltTooLong(altText);
-  const hasChange =
-    file !== null || buildHeroUpdate({ savedAlt: hero.altText, altInput: altText }) !== null;
+  const list = drafts ?? savedDrafts;
+  const validation = validateSlides(list);
+  const changed = draftsChanged(state.slides, list);
 
-  function pickFile(next: File | null) {
+  const revoke = (url: string | null) => {
+    if (!url) return;
+    URL.revokeObjectURL(url);
+    previews.current.delete(url);
+  };
+  const edit = (next: SlideDraft[]) => {
+    setDrafts(next);
     setMessage(null);
-    if (!next) {
-      setFile(null);
-      setFileError(null);
-      return;
-    }
-    const problem = validateHeroFile(next);
+  };
+
+  function setField(index: number, field: TextField, value: string) {
+    edit(list.map((d, i) => (i === index ? { ...d, [field]: value } : d)));
+  }
+
+  function pickFile(index: number, file: File | null) {
+    const target = list[index];
+    if (!file || !target) return;
+    const problem = validateHeroFile(file);
     if (problem) {
-      setFile(null);
-      setFileError(FILE_MESSAGES[problem]);
+      setFileErrors((e) => ({ ...e, [target.uid]: FILE_MESSAGES[problem] }));
       return;
     }
-    setFileError(null);
-    setFile(next);
+    setFileErrors(({ [target.uid]: _drop, ...rest }) => rest);
+    revoke(target.previewUrl);
+    const previewUrl = URL.createObjectURL(file);
+    previews.current.add(previewUrl);
+    edit(list.map((d, i) => (i === index ? { ...d, file, previewUrl, imageKey: null } : d)));
+  }
+
+  function removeSlide(index: number) {
+    revoke(list[index]?.previewUrl ?? null);
+    edit(list.filter((_, i) => i !== index));
+  }
+
+  function addSlide() {
+    if (list.length >= HERO_MAX_SLIDES) return;
+    edit([...list, emptyDraft(crypto.randomUUID())]);
+  }
+
+  function clearDrafts() {
+    previews.current.forEach((u) => URL.revokeObjectURL(u));
+    previews.current.clear();
+    setDrafts(null);
+    setFileErrors({});
+    setShowErrors(false);
   }
 
   async function save() {
-    if (altTooLong) return;
+    if (!validation.ok) {
+      setShowErrors(true);
+      setMessage({ tone: "error", text: t.fixErrors });
+      return;
+    }
+    if (!changed) {
+      setMessage({ tone: "ok", text: t.nothingToSave });
+      return;
+    }
     setSaving(true);
     setMessage(null);
+    const working = [...list];
     try {
-      // اول آپلود مستقیم؛ فقط بعد از موفقیتش hero ذخیره می‌شود.
-      const imageKey = file ? await uploadHeroImage(file) : undefined;
-      const body = buildHeroUpdate({ savedAlt: hero.altText, altInput: altText, imageKey });
-      if (!body) {
-        setMessage({ tone: "ok", text: t.nothingToSave });
-        return;
+      // اول آپلود تصویرهای جدید (یکی‌یکی)؛ hero فقط بعد از موفقیت همه ذخیره می‌شود.
+      for (let i = 0; i < working.length; i++) {
+        const d = working[i];
+        if (d.file) working[i] = { ...d, imageKey: await uploadHeroImage(d.file), file: null };
       }
-      const next = await updateHero(body);
-      setState({ status: "ready", hero: next });
-      setFile(null);
-      setAltDraft(null);
+      const next = await saveHeroSlides(buildPayload(working));
+      clearDrafts();
+      setState({ status: "ready", slides: next });
       setMessage({ tone: "ok", text: t.saved });
     } catch (e) {
+      // کلید آپلودهای موفق می‌ماند تا تلاش دوباره همان‌ها را دوباره آپلود نکند.
+      setDrafts(working);
       setMessage({ tone: "error", text: heroErrorMessage(e) });
     } finally {
       setSaving(false);
     }
   }
 
-  async function remove() {
-    setRemoving(true);
+  async function reset() {
+    setResetting(true);
     setMessage(null);
     try {
-      const next = await removeHeroImage();
-      setState({ status: "ready", hero: next });
-      setFile(null);
-      setAltDraft(null);
-      setConfirmingRemove(false);
-      setMessage({ tone: "ok", text: t.removed });
+      const next = await resetHero();
+      clearDrafts();
+      setState({ status: "ready", slides: next });
+      setConfirmingReset(false);
+      setMessage({ tone: "ok", text: t.resetDone });
     } catch (e) {
-      setMessage({ tone: "error", text: heroErrorMessage(e, t.errors.removeFailed) });
+      setMessage({ tone: "error", text: heroErrorMessage(e, t.errors.resetFailed) });
     } finally {
-      setRemoving(false);
+      setResetting(false);
     }
   }
 
   return (
     <HeroSettingsView
-      hero={hero}
-      altText={altText}
-      pending={file && previewUrl ? { name: file.name, previewUrl } : null}
-      fileError={fileError}
-      altError={altTooLong ? t.errors.altLong : null}
+      slides={list}
+      errors={showErrors ? validation.slides : []}
+      fileErrors={fileErrors}
+      countError={list.length > 0 && validation.count ? t.countErrors[validation.count] : null}
       message={message}
-      canSave={hasChange && !altTooLong}
+      canSave={changed}
       saving={saving}
-      removing={removing}
-      confirmingRemove={confirmingRemove}
-      onAltChange={(v) => {
-        setAltDraft(v);
-        setMessage(null);
-      }}
+      resetting={resetting}
+      hasSaved={state.slides.length > 0}
+      confirmingReset={confirmingReset}
+      onField={setField}
       onPickFile={pickFile}
-      onClearFile={() => pickFile(null)}
+      onRemove={removeSlide}
+      onMove={(i, delta) => edit(moveItem(list, i, delta))}
+      onAdd={addSlide}
       onSave={() => void save()}
-      onAskRemove={() => setConfirmingRemove(true)}
-      onAbortRemove={() => setConfirmingRemove(false)}
-      onConfirmRemove={() => void remove()}
+      onAskReset={() => setConfirmingReset(true)}
+      onAbortReset={() => setConfirmingReset(false)}
+      onConfirmReset={() => void reset()}
     />
   );
 }

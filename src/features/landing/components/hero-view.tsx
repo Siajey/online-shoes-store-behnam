@@ -113,35 +113,41 @@ export function HeroView({ slides, index, onSelect, onPrev, onNext }: HeroViewPr
             aria-live="polite"
             className="relative z-10 flex min-w-0 flex-1 flex-col items-start gap-3 lg:gap-5"
           >
-            <span
-              className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium lg:px-4 lg:py-2 lg:text-sm ${
-                onImg
-                  ? "bg-surface-2 text-fg-secondary lg:bg-black/45 lg:text-white"
-                  : "bg-surface-2 text-fg-secondary"
-              }`}
-            >
-              <span className="size-2 rounded-full" style={{ background: slide.disc }} />
-              {slide.eyebrow}
-            </span>
+            {slide.eyebrow && (
+              <span
+                className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium lg:px-4 lg:py-2 lg:text-sm ${
+                  onImg
+                    ? "bg-surface-2 text-fg-secondary lg:bg-black/45 lg:text-white"
+                    : "bg-surface-2 text-fg-secondary"
+                }`}
+              >
+                <span className="size-2 rounded-full" style={{ background: slide.disc }} />
+                {slide.eyebrow}
+              </span>
+            )}
             <h2
               className={`text-[28px] leading-normal font-extrabold lg:text-[46px] lg:leading-[1.45] ${onImg ? "lg:text-white" : ""}`}
             >
               {slide.title}
             </h2>
-            <p
-              className={`max-w-110 text-[15px] leading-8 lg:text-[17px] lg:leading-9 ${onImg ? "text-fg-secondary lg:text-white/85" : "text-fg-secondary"}`}
-            >
-              {slide.sub}
-            </p>
-            <div className="mt-1 flex w-full flex-wrap gap-3 lg:mt-2 lg:w-auto">
-              <Link
-                href={slide.href}
-                className={`${ctaBase} w-full lg:w-auto ${focus}`}
-                style={{ background: slide.disc, color: "#0f1a24" }}
+            {slide.sub && (
+              <p
+                className={`max-w-110 text-[15px] leading-8 lg:text-[17px] lg:leading-9 ${onImg ? "text-fg-secondary lg:text-white/85" : "text-fg-secondary"}`}
               >
-                {slide.cta}
-                <ArrowStart />
-              </Link>
+                {slide.sub}
+              </p>
+            )}
+            <div className="mt-1 flex w-full flex-wrap gap-3 lg:mt-2 lg:w-auto">
+              {slide.cta && slide.href && (
+                <Link
+                  href={slide.href}
+                  className={`${ctaBase} w-full lg:w-auto ${focus}`}
+                  style={{ background: slide.disc, color: "#0f1a24" }}
+                >
+                  {slide.cta}
+                  <ArrowStart />
+                </Link>
+              )}
               <Link
                 href={t.secondaryHref}
                 className={`${ctaBase} hidden border font-medium lg:inline-flex ${
