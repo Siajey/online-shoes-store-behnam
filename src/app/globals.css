@@ -68,3 +68,105 @@ body {
   background: var(--bg-page);
   color: var(--fg);
 }
+
+/* انیمیشن‌ها (صفحه‌ی خوش‌آمدگویی و اسپینر). با motion-reduce:animate-none در کامپوننت‌ها خاموش می‌شوند. */
+@theme {
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 3.2s ease-out infinite;
+  --animate-rise: rise 0.7s ease-out both;
+  --animate-word-in: word-in 0.5s ease-out both;
+  --animate-shoe-bob: shoe-bob 0.45s ease-in-out infinite alternate;
+  --animate-shoe-shadow: shoe-shadow 0.45s ease-in-out infinite alternate;
+  --animate-speed-line: speed-line 0.9s ease-in-out infinite;
+  --animate-step: step 1s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(10px, 14px);
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.55);
+      opacity: 0.6;
+    }
+    100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes word-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5em);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes shoe-bob {
+    from {
+      transform: translateY(0) rotate(0deg);
+    }
+    to {
+      transform: translateY(-2.5px) rotate(-4deg);
+    }
+  }
+  @keyframes shoe-shadow {
+    from {
+      transform: scaleX(1);
+      opacity: 0.3;
+    }
+    to {
+      transform: scaleX(0.8);
+      opacity: 0.14;
+    }
+  }
+  @keyframes speed-line {
+    0% {
+      opacity: 0;
+      transform: translateX(6px);
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(-5px);
+    }
+  }
+  @keyframes step {
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
