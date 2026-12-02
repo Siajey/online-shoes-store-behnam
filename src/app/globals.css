@@ -6,7 +6,7 @@
    مقدارها فقط اینجا تعریف می‌شوند؛ در کامپوننت‌ها هیچ رنگ hex ننویسید. */
 :root,
 [data-theme="dark"] {
-  --bg-page: #1a2530;
+  --bg-page: #090f15;
   --bg-surface: #151e28;
   --bg-surface-2: #1f2b37;
   --bg-deep: #121a22;
@@ -19,6 +19,13 @@
   --ok: #59c7be;
   --warn: #e3b341;
   --danger: #e5532d;
+
+  /* درخشش پس‌زمینه‌ی صفحه (فقط تم تیره): از رنگ‌های برند ساخته می‌شود و با تم هماهنگ می‌ماند. */
+  --bg-glow-a: color-mix(in srgb, var(--brand) 36%, transparent);
+  --bg-glow-b: color-mix(in srgb, var(--ok) 14%, transparent);
+  --bg-glow-c: color-mix(in srgb, var(--brand) 24%, transparent);
+  /* نویز ریز برای حس سینمایی؛ یک کاشی کوچک است و فقط یک بار رسم می‌شود. */
+  --bg-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 [data-theme="light"] {
@@ -32,9 +39,14 @@
   --fg-muted: #5b6775;
   --brand: #2468b0;
   --on-brand: #ffffff;
-  --ok: #0e7a6f;
+  --ok: #0896f5;
   --warn: #9a6b00;
   --danger: #c2381a;
+
+  --bg-glow-a: color-mix(in srgb, var(--brand) 36%, transparent);
+  --bg-glow-b: color-mix(in srgb, var(--ok) 24%, transparent);
+  --bg-glow-c: color-mix(in srgb, var(--brand) 24%, transparent);
+  --bg-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* دسکتاپ از ۹۶۰px شروع می‌شود (پیش‌فرض Tailwind ۱۰۲۴ است)؛ تبلت افقی و پنجره‌های حدود ۱۰۰۰px هم چیدمان دسکتاپ می‌گیرند. */
@@ -67,6 +79,19 @@
 body {
   background: var(--bg-page);
   color: var(--fg);
+}
+
+/* لایه‌ی ثابت پشت کل سایت: چند درخشش نرم و نویز. ثابت است، پس موقع اسکرول دوباره رسم نمی‌شود. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    var(--bg-grain), radial-gradient(60rem 38rem at 88% -8%, var(--bg-glow-a), transparent 62%),
+    radial-gradient(46rem 34rem at -4% 24%, var(--bg-glow-b), transparent 62%),
+    radial-gradient(64rem 38rem at 50% 112%, var(--bg-glow-c), transparent 66%);
 }
 
 /* انیمیشن‌ها (صفحه‌ی خوش‌آمدگویی و اسپینر). با motion-reduce:animate-none در کامپوننت‌ها خاموش می‌شوند. */
