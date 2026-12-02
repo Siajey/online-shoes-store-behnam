@@ -1,19 +1,9 @@
 import type { Metadata } from "next";
-import { InfoPage, InfoSection } from "@/features/info/components/info-page";
-import { infoCopy } from "@/features/info/copy";
+import { AboutView } from "@/features/about/components/about-view";
+import { aboutCopy } from "@/features/about/copy";
 
-const c = infoCopy.about;
-
-export const metadata: Metadata = { title: c.title, description: c.intro };
+export const metadata: Metadata = { title: aboutCopy.title, description: aboutCopy.description };
 
 export default function AboutPage() {
-  return (
-    <InfoPage title={c.title} intro={c.intro}>
-      {c.sections.map((s) => (
-        <InfoSection key={s.title} title={s.title}>
-          <p className="text-fg-secondary leading-8">{s.text}</p>
-        </InfoSection>
-      ))}
-    </InfoPage>
-  );
+  return <AboutView />;
 }

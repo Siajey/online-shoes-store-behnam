@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { siteConfig } from "@/config/site";
 import { RatingStars } from "@/features/reviews/components/rating-stars";
 import { cn } from "@/lib/cn";
+import { glass } from "@/lib/glass";
 import { formatPrice, toPersianDigits } from "@/lib/format";
 import { MAX_CARD_COLORS, colorHex } from "../colors";
 import { productCopy } from "../copy";
@@ -58,7 +59,8 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        "rounded-card bg-surface flex min-w-0 flex-col gap-2 p-3 lg:gap-3 lg:p-4",
+        "rounded-card flex min-w-0 flex-col gap-2 p-3 lg:gap-3 lg:p-4",
+        glass,
         className,
       )}
     >

@@ -6,6 +6,7 @@ import { favouritesCopy } from "@/features/favourites/copy";
 import { favouritesStore } from "@/features/favourites/instance";
 import { useFavouriteIds } from "@/features/favourites/use-favourites";
 import { cn } from "@/lib/cn";
+import { glass } from "@/lib/glass";
 import { productHref } from "../routes";
 import type { Product } from "../types";
 import { ProductCard } from "./product-card";
@@ -86,7 +87,7 @@ export function ProductGridSkeleton({ count = 4 }: { count?: number }) {
       {Array.from({ length: count }, (_, i) => (
         <div
           key={i}
-          className={cn("rounded-card bg-surface h-80 animate-pulse motion-reduce:animate-none")}
+          className={cn("rounded-card h-80 animate-pulse motion-reduce:animate-none", glass)}
         />
       ))}
     </div>
