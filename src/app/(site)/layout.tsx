@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { AddedToast } from "@/features/cart/added-toast";
 import { MobileNav, MobileNavBar } from "@/components/layout/mobile-nav";
 import { OfflineBanner } from "@/components/layout/offline-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -14,6 +15,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         {children}
         <SiteFooter />
       </div>
+      <AddedToast />
       {/* MobileNav آدرس زمان درخواست را می‌خواند؛ تا برسد، منو بدون حالت «فعال» نشان داده می‌شود. */}
       <Suspense fallback={<MobileNavBar pathname={null} />}>
         <MobileNav />

@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { glass } from "@/lib/glass";
+import { cn } from "@/lib/cn";
 import { landingCopy } from "../copy";
 
 const icons: Record<(typeof landingCopy.benefits)[number]["id"], string> = {
@@ -30,7 +32,10 @@ export function Benefits() {
     <section className="mx-auto w-full max-w-300 px-4 py-6 lg:px-8 lg:py-10">
       <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
         {landingCopy.benefits.map((item) => (
-          <li key={item.id} className="rounded-card bg-surface flex items-center gap-3 p-4 lg:p-5">
+          <li
+            key={item.id}
+            className={cn("rounded-card flex items-center gap-3 p-4 lg:p-5", glass)}
+          >
             <span className="bg-surface-2 flex size-12 flex-none items-center justify-center rounded-2xl">
               <Icon d={icons[item.id]} />
             </span>
