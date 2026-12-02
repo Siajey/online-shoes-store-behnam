@@ -17,7 +17,7 @@ export async function fetchAdminVariants(
       isActive: params.isActive || undefined,
       assigned: params.assigned || undefined,
       overridden: params.overridden || undefined,
-      cursor: params.cursor,
+      nextCursor: params.cursor,
       pageSize: params.pageSize,
     },
     signal,
