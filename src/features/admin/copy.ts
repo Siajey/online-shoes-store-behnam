@@ -24,6 +24,7 @@ export const adminCopy = {
     categories: "دسته‌بندی‌ها",
     brands: "برندها",
     variants: "تنوع‌ها و موجودی",
+    stories: "استوری‌ها",
     discounts: "تخفیف‌ها",
     coupons: "کوپن‌ها",
     orders: "سفارش‌ها",
