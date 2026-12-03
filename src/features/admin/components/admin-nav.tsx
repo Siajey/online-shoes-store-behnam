@@ -10,6 +10,7 @@ import {
   BoxIcon,
   ChatIcon,
   ExitIcon,
+  LayersIcon,
   PercentIcon,
   ReceiptIcon,
   SettingsIcon,
@@ -27,6 +28,7 @@ type Item = {
 
 const ITEMS: readonly Item[] = [
   { href: "/admin/products", label: adminCopy.nav.products, Icon: BoxIcon },
+  { href: "/admin/variants", label: adminCopy.nav.variants, Icon: LayersIcon },
   { href: "/admin/categories", label: adminCopy.nav.categories, Icon: TagIcon },
   { href: "/admin/brands", label: adminCopy.nav.brands, Icon: BadgeIcon },
   { href: "/admin/discounts", label: adminCopy.nav.discounts, Icon: PercentIcon },

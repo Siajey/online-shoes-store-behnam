@@ -8,6 +8,7 @@ export type PlaceOrderFailure =
   | { kind: "priceChanged"; message: string }
   | { kind: "couponInvalid"; message: string }
   | { kind: "shipping"; message: string }
+  | { kind: "stock"; message: string }
   | { kind: "other"; message: string };
 
 const CODE_MESSAGES: Record<string, string> = {
@@ -16,6 +17,10 @@ const CODE_MESSAGES: Record<string, string> = {
   ORDER_INVALID_STATUS_TRANSITION: t.errors.transition,
   ORDER_VERSION_CONFLICT: t.errors.conflict,
 };
+
+/** موجودی بعضی کالاها کم شده؛ سبد دوباره خوانده می‌شود و مشتری باید آن را مرور کند. */
+export const STOCK_MESSAGE =
+  "موجودی بعضی کالاهای سبد کمتر از تعداد انتخابی شما شد. به سبد خرید برگردید، تعداد را اصلاح کنید و دوباره ثبت کنید.";
 
 export const codeOf = (e: unknown): string | null =>
   isApiRequestError(e) ? (e.code ?? null) : null;
@@ -39,6 +44,8 @@ export function classifyPlaceOrderError(e: unknown): PlaceOrderFailure {
       return { kind: "priceChanged", message: t.errors.priceChanged };
     case "ORDER_COUPON_INVALID":
       return { kind: "couponInvalid", message: t.errors.couponInvalid };
+    case "VARIANT_INSUFFICIENT_STOCK":
+      return { kind: "stock", message: STOCK_MESSAGE };
     case "SHIPPING_QUOTE_UNAVAILABLE":
     case "SHIPPING_INVALID_METHOD":
     case "SHIPPING_METHOD_NOT_FOUND":

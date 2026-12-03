@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { cartStore } from "@/features/cart/instance";
 import { beginPayment } from "@/features/payments/api";
 import { placeOrder } from "./api";
 import { classifyPlaceOrderError, needsFreshKey, type PlaceOrderFailure } from "./errors";
@@ -68,6 +69,8 @@ export function usePlaceOrder() {
       } catch (e) {
         const failure = classifyPlaceOrderError(e);
         if (needsFreshKey(failure)) keyRef.current = null;
+        // تعارض موجودی: سبد را از سرور تازه کن تا تعدادها با موجودی واقعی هم‌خوان شوند.
+        if (failure.kind === "stock") void cartStore.retry();
         setState({ status: "failed", failure });
       } finally {
         busy.current = false;
