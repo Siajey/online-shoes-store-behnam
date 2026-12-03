@@ -17,6 +17,7 @@ if (!match) {
   process.exit(1);
 }
 const at = match.index + match[0].length;
-const next = s.slice(0, at) + '\n    env: { NEXT_PUBLIC_API_URL: "http://localhost:3000" },' + s.slice(at);
+const next =
+  s.slice(0, at) + '\n    env: { NEXT_PUBLIC_API_URL: "http://localhost:3000" },' + s.slice(at);
 writeFileSync(file, next);
 console.log(file + " به‌روز شد.");

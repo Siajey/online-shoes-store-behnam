@@ -134,3 +134,11 @@ export const LayersIcon = (props: IconProps) => (
     <path d="m3 13 9 5 9-5" />
   </Icon>
 );
+
+/** استوری‌ها */
+export const StoryIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="12" cy="12" r="9" strokeDasharray="3 2.5" />
+    <circle cx="12" cy="12" r="4.5" />
+  </Icon>
+);
