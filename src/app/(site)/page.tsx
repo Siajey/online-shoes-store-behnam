@@ -4,6 +4,7 @@ import { SearchBar } from "@/components/layout/search-bar";
 import { BrandSection } from "@/features/brands/components/brand-section";
 import { CategoryGridSkeleton } from "@/features/categories/components/category-grid";
 import { CategorySection } from "@/features/categories/components/category-section";
+import { StorySection } from "@/features/stories/components/story-section";
 import { WelcomeGate } from "@/features/welcome/components/welcome-gate";
 import { Benefits } from "@/features/landing/components/benefits";
 import { Hero } from "@/features/landing/components/hero";
@@ -26,6 +27,9 @@ export default function Home() {
       </div>
       <Suspense fallback={<Hero />}>
         <HeroSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <StorySection />
       </Suspense>
       <Benefits />
       <Suspense fallback={null}>
