@@ -6,6 +6,7 @@ import { CategoryGridSkeleton } from "@/features/categories/components/category-
 import { CategorySection } from "@/features/categories/components/category-section";
 import { StorySection } from "@/features/stories/components/story-section";
 import { WelcomeGate } from "@/features/welcome/components/welcome-gate";
+import { LatestPosts } from "@/features/blog/components/latest-posts";
 import { Benefits } from "@/features/landing/components/benefits";
 import { Hero } from "@/features/landing/components/hero";
 import { HeroSection } from "@/features/landing/components/hero-section";
@@ -59,6 +60,10 @@ export default function Home() {
           </Suspense>
         </div>
       </section>
+
+      <Suspense fallback={null}>
+        <LatestPosts />
+      </Suspense>
 
       <OfferBanner />
       <NewsletterSection />
