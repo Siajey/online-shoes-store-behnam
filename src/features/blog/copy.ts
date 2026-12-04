@@ -17,5 +17,7 @@ export const blogCopy = {
   updatedAt: "به‌روزرسانی",
   notFoundTitle: "مقاله پیدا نشد",
   notFoundText: "این مقاله وجود ندارد یا هنوز منتشر نشده است.",
+  latestTitle: "تازه‌ترین مقاله‌ها",
+  viewAll: "مشاهده‌ی همه",
   tagLink: (tag: string) => `مقاله‌های برچسب ${tag}`,
 } as const;

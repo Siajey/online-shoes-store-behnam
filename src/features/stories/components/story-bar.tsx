@@ -25,7 +25,10 @@ export function StoryBarView({
   now?: number | null;
 }) {
   return (
-    <nav aria-label={t.barLabel} className="mx-auto w-full max-w-300 px-4 py-5 lg:px-8 lg:py-8">
+    <nav
+      aria-label={t.barLabel}
+      className="mx-auto w-full max-w-300 overflow-x-clip px-4 py-5 lg:px-8 lg:py-8"
+    >
       <ul className="-m-7 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto p-7 lg:gap-6">
         {stories.map((story, i) => {
           const title = story.title ?? t.untitled;

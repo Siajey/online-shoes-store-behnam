@@ -43,9 +43,9 @@ export function BlogLoadMore({
 
   return (
     <>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {posts.map((post) => (
-          <li key={post.id}>
+          <li key={post.id} className="min-w-0">
             <BlogCard post={post} />
           </li>
         ))}
