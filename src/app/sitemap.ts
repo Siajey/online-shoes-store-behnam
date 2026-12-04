@@ -1,7 +1,16 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { buildSitemap } from "@/lib/seo";
+import { fetchBlogSitemap } from "@/features/blog/api";
+import { absoluteUrl, buildSitemap } from "@/lib/seo";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return buildSitemap(siteConfig.url);
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await fetchBlogSitemap().catch(() => []);
+  return [
+    ...buildSitemap(siteConfig.url),
+    { url: absoluteUrl(siteConfig.url, "/blog") },
+    ...posts.map((p) => ({
+      url: absoluteUrl(siteConfig.url, `/blog/${encodeURIComponent(p.slug)}`),
+      lastModified: p.updatedAt,
+    })),
+  ];
 }

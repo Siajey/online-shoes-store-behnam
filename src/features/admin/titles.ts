@@ -3,6 +3,9 @@ import { adminCopy } from "./copy";
 /** عنوان نوار بالای پنل بر اساس مسیر. */
 export function adminTitle(pathname: string | null): string {
   if (!pathname) return adminCopy.title;
+  if (pathname === "/admin/blog/new") return adminCopy.titles.blogNew;
+  if (pathname.startsWith("/admin/blog/")) return adminCopy.titles.blogEdit;
+  if (pathname.startsWith("/admin/blog")) return adminCopy.nav.blog;
   if (pathname === "/admin/products/new") return adminCopy.titles.productNew;
   if (pathname.startsWith("/admin/products/")) return adminCopy.titles.productEdit;
   if (pathname.startsWith("/admin/products")) return adminCopy.nav.products;
