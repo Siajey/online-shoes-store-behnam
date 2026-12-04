@@ -20,6 +20,7 @@ import {
   TicketIcon,
   UsersIcon,
 } from "./admin-icons";
+import { BlogIcon } from "../blog/blog-icon";
 
 type Item = {
   href: string;
@@ -39,6 +40,7 @@ const ITEMS: readonly Item[] = [
   { href: "/admin/orders", label: adminCopy.nav.orders, Icon: ReceiptIcon },
   { href: "/admin/reviews", label: adminCopy.nav.reviews, Icon: ChatIcon },
   { href: "/admin/users", label: adminCopy.nav.users, Icon: UsersIcon },
+  { href: "/admin/blog", label: adminCopy.nav.blog, Icon: BlogIcon },
   { href: "/admin/settings", label: adminCopy.nav.settings, Icon: SettingsIcon },
 ];
 

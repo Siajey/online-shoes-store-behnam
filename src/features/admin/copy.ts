@@ -18,6 +18,8 @@ export const adminCopy = {
     couponNew: "کوپن جدید",
     couponEdit: "ویرایش کوپن",
     orderDetail: "جزئیات سفارش",
+    blogNew: "نوشته‌ی جدید",
+    blogEdit: "ویرایش نوشته",
   },
   nav: {
     products: "محصولات",
@@ -31,6 +33,7 @@ export const adminCopy = {
     shipping: "روش‌های ارسال",
     reviews: "نظرات",
     users: "کاربران",
+    blog: "بلاگ",
     settings: "تنظیمات سایت",
   },
 } as const;
