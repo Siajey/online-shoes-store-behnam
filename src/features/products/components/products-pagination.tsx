@@ -16,7 +16,7 @@ export function pageWindow(page: number, hasNext: boolean): number[] {
 const base =
   "focus-visible:outline-brand inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2";
 
-/** صفحه‌بندی لینکی (بدون JavaScript). بک‌اند تعداد کل نمی‌دهد، پس فقط تا صفحه‌ی بعد نشان داده می‌شود. */
+/** صفحه‌بندی لینکی (بدون JavaScript). موبایل: فقط قبلی، صفحه‌ی فعلی و بعدی؛ از sm به بالا شماره‌ها هم می‌آیند. بک‌اند تعداد کل نمی‌دهد، پس فقط تا صفحه‌ی بعد نشان داده می‌شود. */
 export function ProductsPagination({
   filters,
   page,
@@ -31,13 +31,13 @@ export function ProductsPagination({
   return (
     <nav
       aria-label={t.pagination}
-      className="mt-8 flex flex-wrap items-center justify-center gap-2"
+      className="mt-8 flex items-center justify-center gap-2 sm:flex-wrap"
     >
       {page > 1 && (
         <Link
           href={href(page - 1)}
           rel="prev"
-          className={cn(base, "bg-surface-2 text-fg-secondary hover:text-fg")}
+          className={cn(base, "bg-surface-2 text-fg-secondary hover:text-fg max-sm:flex-1")}
         >
           {t.previousPage}
         </Link>
@@ -52,7 +52,7 @@ export function ProductsPagination({
             base,
             n === page
               ? "bg-brand text-on-brand font-medium"
-              : "bg-surface-2 text-fg-secondary hover:text-fg",
+              : "bg-surface-2 text-fg-secondary hover:text-fg max-sm:hidden",
           )}
         >
           {toPersianDigits(n)}
@@ -62,7 +62,7 @@ export function ProductsPagination({
         <Link
           href={href(page + 1)}
           rel="next"
-          className={cn(base, "bg-surface-2 text-fg-secondary hover:text-fg")}
+          className={cn(base, "bg-surface-2 text-fg-secondary hover:text-fg max-sm:flex-1")}
         >
           {t.nextPage}
         </Link>
