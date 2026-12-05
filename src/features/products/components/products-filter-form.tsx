@@ -15,6 +15,7 @@ import {
   type ProductFilters,
 } from "../filters";
 import type { CatalogFacets } from "../types";
+import { FacetList } from "./facet-list";
 
 const FORM_OWNED = [
   "minPrice",
@@ -35,6 +36,10 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
     </fieldset>
   );
 }
+
+/** بیشتر از این تعداد برند، کادر جستجو هم نشان داده می‌شود. */
+const BRAND_SEARCH_MIN = 10;
+const COLOR_LIMIT = 8;
 
 const rowClass = "flex items-center gap-3 text-sm";
 const boxClass = "accent-brand size-4";
@@ -160,42 +165,58 @@ export function ProductsFilterForm({
             />
             {t.allBrands}
           </label>
-          {facets.brands.map((b) => (
-            <label key={b.id} className={rowClass}>
-              <input
-                type="radio"
-                name="brand"
-                value={b.slug}
-                defaultChecked={filters.brand === b.slug}
-                className={boxClass}
-              />
-              <span>{b.name}</span>
-              <span className="text-fg-muted text-xs">({toPersianDigits(b.count)})</span>
-            </label>
-          ))}
+          <FacetList
+            searchable={facets.brands.length > BRAND_SEARCH_MIN}
+            items={facets.brands.map((b) => ({
+              key: b.id,
+              text: b.name,
+              pinned: filters.brand === b.slug,
+              node: (
+                <label className={rowClass}>
+                  <input
+                    type="radio"
+                    name="brand"
+                    value={b.slug}
+                    defaultChecked={filters.brand === b.slug}
+                    className={boxClass}
+                  />
+                  <span>{b.name}</span>
+                  <span className="text-fg-muted text-xs">({toPersianDigits(b.count)})</span>
+                </label>
+              ),
+            }))}
+          />
         </Group>
       )}
 
       {facets && facets.colors.length > 0 && (
         <Group title={t.colorTitle}>
-          {facets.colors.map((c) => (
-            <label key={c.value} className={rowClass}>
-              <input
-                type="checkbox"
-                name="color"
-                value={c.value}
-                defaultChecked={filters.colors?.includes(c.value)}
-                className={boxClass}
-              />
-              <span
-                aria-hidden
-                className="border-line size-4 flex-none rounded-full border"
-                style={{ backgroundColor: colorHex(c.value) ?? "var(--color-surface-2)" }}
-              />
-              <span>{c.value}</span>
-              <span className="text-fg-muted text-xs">({toPersianDigits(c.count)})</span>
-            </label>
-          ))}
+          <FacetList
+            limit={COLOR_LIMIT}
+            items={facets.colors.map((c) => ({
+              key: c.value,
+              text: c.value,
+              pinned: Boolean(filters.colors?.includes(c.value)),
+              node: (
+                <label className={rowClass}>
+                  <input
+                    type="checkbox"
+                    name="color"
+                    value={c.value}
+                    defaultChecked={filters.colors?.includes(c.value)}
+                    className={boxClass}
+                  />
+                  <span
+                    aria-hidden
+                    className="border-line size-4 flex-none rounded-full border"
+                    style={{ backgroundColor: colorHex(c.value) ?? "var(--color-surface-2)" }}
+                  />
+                  <span>{c.value}</span>
+                  <span className="text-fg-muted text-xs">({toPersianDigits(c.count)})</span>
+                </label>
+              ),
+            }))}
+          />
         </Group>
       )}
 
