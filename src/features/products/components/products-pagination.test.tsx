@@ -26,4 +26,10 @@ describe("ProductsPagination", () => {
     expect(out).toContain('aria-current="page"');
     expect(out).toContain("page=3");
   });
+  it("در موبایل فقط صفحه‌ی فعلی می‌ماند و شماره‌های دیگر پنهان‌اند", () => {
+    const out = renderToStaticMarkup(<ProductsPagination filters={{}} page={3} hasNext />);
+    const hidden = out.match(/max-sm:hidden/g) ?? [];
+    expect(hidden.length).toBe(pageWindow(3, true).length - 1);
+    expect(out).toContain("max-sm:flex-1");
+  });
 });
