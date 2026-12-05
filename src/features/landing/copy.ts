@@ -21,6 +21,10 @@ export const landingCopy = {
   newsletterCta: "عضویت در خبرنامه",
   newsletterInvalid: "ایمیل را درست وارد کن",
   newsletterSoon: "ثبت خبرنامه هنوز فعال نشده است؛ به‌زودی راه‌اندازی می‌شود.",
+  reviewsTitle: "نظر مشتریان",
+  reviewsVerified: "خریدار این کالا",
+  reviewsAnonymous: "کاربر",
+  reviewsAbout: (name: string) => `درباره‌ی ${name}`,
   benefits: [
     { id: "shipping", title: "ارسال سریع", text: "ارسال به سراسر کشور" },
     { id: "returns", title: "بازگشت کالا", text: "طبق رویه‌ی بازگشت فروشگاه" },

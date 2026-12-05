@@ -10,8 +10,8 @@ import { LatestPosts } from "@/features/blog/components/latest-posts";
 import { Benefits } from "@/features/landing/components/benefits";
 import { Hero } from "@/features/landing/components/hero";
 import { HeroSection } from "@/features/landing/components/hero-section";
-import { NewsletterSection } from "@/features/landing/components/newsletter-section";
 import { OfferBanner } from "@/features/landing/components/offer-banner";
+import { ReviewsSection } from "@/features/landing/components/reviews-section";
 import { landingCopy } from "@/features/landing/copy";
 import { MIN_SEARCH_LENGTH } from "@/features/products/api";
 import { ProductGridSkeleton } from "@/features/products/components/product-grid";
@@ -66,7 +66,9 @@ export default function Home() {
       </Suspense>
 
       <OfferBanner />
-      <NewsletterSection />
+      <Suspense fallback={null}>
+        <ReviewsSection />
+      </Suspense>
     </main>
   );
 }
