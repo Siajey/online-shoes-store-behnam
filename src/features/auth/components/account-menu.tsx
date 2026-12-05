@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ComponentType, SVGProps } from "react";
+import type { ComponentType, ReactNode, SVGProps } from "react";
 import {
   ChevronStartIcon,
   CubeIcon,
@@ -35,13 +35,15 @@ type Props = {
   onLogout: () => void;
   loggingOut: boolean;
   error?: string;
+  /** بخش‌های خلاصه (آمار، آخرین سفارش‌ها و ...) زیر کارت کاربر. */
+  summary?: ReactNode;
 };
 
 /**
  * خلاصه‌ی حساب. موبایل: کارت کاربر، فهرست بخش‌ها با آیکون و فلش، و ردیف خروج.
  * دسکتاپ: فقط کارت خوش‌آمد (بخش‌ها در نوار کناری هستند).
  */
-export function AccountMenu({ name, phone, onLogout, loggingOut, error }: Props) {
+export function AccountMenu({ name, phone, onLogout, loggingOut, error, summary }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <section
@@ -58,7 +60,7 @@ export function AccountMenu({ name, phone, onLogout, loggingOut, error }: Props)
               {toPersianDigits(phone)}
             </p>
           )}
-          <p className="text-fg-secondary mt-1 hidden text-sm lg:block">{authCopy.accountSoon}</p>
+          <p className="text-fg-secondary mt-1 hidden text-sm lg:block">{authCopy.summaryHint}</p>
         </div>
         <Link
           href="/account/profile"
@@ -78,6 +80,8 @@ export function AccountMenu({ name, phone, onLogout, loggingOut, error }: Props)
           {authCopy.editProfileShort}
         </Link>
       </section>
+
+      {summary}
 
       <ul className="rounded-card bg-surface flex flex-col px-4 lg:hidden">
         {ITEMS.map(({ href, label, Icon }) => (
