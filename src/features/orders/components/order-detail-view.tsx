@@ -5,6 +5,8 @@ import { ordersCopy as t } from "../copy";
 import { formatOrderDate, formatOrderDateTime } from "../format";
 import { canCancel, statusLabel } from "../status";
 import type { OrderDetail } from "../types";
+import { RefreshIcon } from "./order-icons";
+import { OrderProgress } from "./order-progress";
 import { price, StatusBadge, Thumb } from "./order-parts";
 import { ShipmentSection } from "./shipment-section";
 
@@ -17,6 +19,8 @@ type Props = {
   onAbortCancel: () => void;
   onConfirmCancel: () => void;
   onRefresh: () => void;
+  /** در حال گرفتن وضعیت تازه. */
+  refreshing?: boolean;
   /** شروع پرداخت آنلاین؛ اگر نباشد دکمه غیرفعال است. */
   onPay?: () => void;
   paying?: boolean;
@@ -50,6 +54,7 @@ export function OrderDetailView({
   onAbortCancel,
   onConfirmCancel,
   onRefresh,
+  refreshing = false,
   justPlaced = false,
   onPay,
   paying = false,
@@ -76,6 +81,8 @@ export function OrderDetailView({
           {t.placedAt}: {formatOrderDateTime(order.createdAt)}
         </div>
       </div>
+
+      <OrderProgress order={order} />
 
       {order.status === "pending_payment" && (
         <div className="rounded-card bg-surface flex flex-col gap-3 p-5">
@@ -204,8 +211,9 @@ export function OrderDetailView({
       )}
 
       <div className="flex flex-wrap items-center gap-3">
-        <Button variant="ghost" size="sm" onClick={onRefresh}>
-          {t.refresh}
+        <Button variant="outline" size="sm" onClick={onRefresh} loading={refreshing}>
+          {!refreshing && <RefreshIcon />}
+          {refreshing ? t.refreshing : t.refresh}
         </Button>
         {canCancel(order.status) &&
           (confirmingCancel ? (
