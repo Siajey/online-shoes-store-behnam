@@ -77,6 +77,16 @@ export const ordersCopy = {
   cancelling: "در حال لغو…",
   cancelFailed: "لغو سفارش انجام نشد.",
   refresh: "به‌روزرسانی وضعیت",
+  refreshing: "در حال به‌روزرسانی…",
+  progress: {
+    title: "پیگیری سفارش",
+    placed: "ثبت سفارش",
+    processing: "در حال پردازش",
+    shipped: "ارسال‌شده",
+    delivered: "تحویل‌شده",
+    done: "انجام شد",
+    current: "مرحله‌ی فعلی",
+  },
   placed: {
     title: "سفارش شما ثبت شد",
     hint: "تا ۳۰ دقیقه فرصت پرداخت دارید.",

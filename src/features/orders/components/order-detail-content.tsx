@@ -32,6 +32,7 @@ export function OrderDetailContent({ id }: { id: string }) {
   const payment = useStartPayment();
   const [state, setState] = useState<State>({ status: "loading" });
   const [reloadKey, setReloadKey] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -41,10 +42,13 @@ export function OrderDetailContent({ id }: { id: string }) {
     let cancelled = false;
     getOrder(id)
       .then((order) => {
-        if (!cancelled) setState({ status: "ready", order });
+        if (cancelled) return;
+        setState({ status: "ready", order });
+        setRefreshing(false);
       })
       .catch((e: unknown) => {
         if (cancelled) return;
+        setRefreshing(false);
         setState(
           isNotFound(e)
             ? { status: "notFound" }
@@ -59,6 +63,7 @@ export function OrderDetailContent({ id }: { id: string }) {
   const reload = useCallback(() => {
     setActionError(null);
     setConfirming(false);
+    setRefreshing(true);
     setReloadKey((k) => k + 1);
   }, []);
 
@@ -125,6 +130,7 @@ export function OrderDetailContent({ id }: { id: string }) {
         onAbortCancel={() => setConfirming(false)}
         onConfirmCancel={() => void confirmCancel()}
         onRefresh={reload}
+        refreshing={refreshing}
         onPay={() => void payment.pay(id)}
         paying={payment.state.status === "starting"}
         payError={payment.state.status === "failed" ? payment.state.message : null}
