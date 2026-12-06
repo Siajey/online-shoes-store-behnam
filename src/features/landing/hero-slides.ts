@@ -9,8 +9,10 @@ export type HeroSlide = {
   sub: string;
   cta: string;
   href: string;
-  /** رنگ دایره‌ی پشت کفش، دکمه و نقطه‌ی فعال */
+  /** رنگ دایره‌ی پشت کفش، دکمه و نقطه‌ی فعال (از HERO_ACCENTS) */
   disc: string;
+  /** رنگ متن روی دکمه‌ی disc */
+  ink: string;
   upper: string;
   stripe: string;
   shoe: ShoeKind;
@@ -27,6 +29,18 @@ export type HeroSlide = {
   active: boolean;
 };
 
+/** فاصله‌ی اسلاید خودکار (میلی‌ثانیه). */
+export const HERO_AUTOPLAY_MS = 5000;
+
+/** رنگ‌های اسلایدها: آبی پررنگ، آبی کم‌رنگ و سفید؛ به‌ترتیب چرخشی. ink رنگ متن روی دکمه است. */
+export const HERO_ACCENTS = [
+  { disc: "#2563eb", ink: "#ffffff" },
+  { disc: "#9cc9f5", ink: "#0f1a24" },
+  { disc: "#ffffff", ink: "#0f1a24" },
+] as const;
+
+export const heroAccent = (index: number) => HERO_ACCENTS[index % HERO_ACCENTS.length];
+
 /** ☐ فقط وقتی کمپین تخفیف واقعی هست، عدد را درست کن و active اسلاید «sale» را true بگذار. */
 export const SALE_PERCENT = 30;
 
@@ -42,7 +56,8 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     sub: "از کتانی‌های روزمره تا کفش‌های رسمی؛ تازه‌ترین مدل‌ها همین حالا در کفش بهنام.",
     cta: "مشاهده‌ی جدیدترین‌ها",
     href: "/products",
-    disc: "#5b9fe3",
+    disc: HERO_ACCENTS[0].disc,
+    ink: HERO_ACCENTS[0].ink,
     upper: "#ffffff",
     stripe: "#14202b",
     shoe: "runner",
@@ -56,7 +71,8 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     sub: "قبل از تمام شدن موجودی، مدل مورد علاقه‌ات را با قیمت ویژه بخر.",
     cta: "خرید با تخفیف",
     href: "/products",
-    disc: "#f2b84b",
+    disc: HERO_ACCENTS[1].disc,
+    ink: HERO_ACCENTS[1].ink,
     upper: "#14202b",
     stripe: "#ffffff",
     shoe: "runner",
@@ -70,7 +86,8 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     sub: "کتانی‌های ورزشی و روزمره‌ی نایک را ببین و سایز و رنگ دلخواهت را انتخاب کن.",
     cta: "دیدن محصولات نایک",
     href: "/products",
-    disc: "#e5532d",
+    disc: HERO_ACCENTS[1].disc,
+    ink: HERO_ACCENTS[1].ink,
     upper: "#ffffff",
     stripe: "#14202b",
     shoe: "runner",
@@ -84,7 +101,8 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     sub: "مدل‌های کلاسیک و جدید پوما برای استایل روزمره، همه با ارسال سریع.",
     cta: "دیدن محصولات پوما",
     href: "/products",
-    disc: "#59c7be",
+    disc: HERO_ACCENTS[2].disc,
+    ink: HERO_ACCENTS[2].ink,
     upper: "#14202b",
     stripe: "#f4f6f9",
     shoe: "retro",
@@ -98,7 +116,8 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     sub: "کفش‌های دویدن و پیاده‌روی آسیکس، برای هر روز و هر مسافت.",
     cta: "دیدن محصولات آسیکس",
     href: "/products",
-    disc: "#9b8cff",
+    disc: HERO_ACCENTS[0].disc,
+    ink: HERO_ACCENTS[0].ink,
     upper: "#ffffff",
     stripe: "#59c7be",
     shoe: "chunky",

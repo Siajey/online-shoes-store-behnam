@@ -1,8 +1,5 @@
 import type { SiteSettings } from "@/features/settings/types";
-import type { HeroSlide } from "./hero-slides";
-
-/** رنگ دکمه و نقطه‌ی هر اسلاید سرور (چرخشی)، هم‌رنگ طرح پیش‌فرض. */
-const COLORS = ["#5b9fe3", "#f2b84b", "#e5532d", "#59c7be", "#9b8cff"];
+import { heroAccent, type HeroSlide } from "./hero-slides";
 
 /**
  * اسلایدهای سایت: اگر بک‌اند اسلاید داده باشد همان‌ها (تصویر پس‌زمینه، عنوان، زیرعنوان و دکمه)،
@@ -14,20 +11,24 @@ export function heroSlidesFrom(
 ): HeroSlide[] {
   const slides = settings?.hero.slides ?? [];
   if (slides.length === 0) return [...fallback];
-  return slides.map((s, i) => ({
-    id: s.id,
-    eyebrow: "",
-    title: s.title,
-    sub: s.subtitle ?? "",
-    cta: s.ctaLabel ?? "",
-    href: s.ctaHref ?? "",
-    disc: COLORS[i % COLORS.length],
-    upper: "#ffffff",
-    stripe: "#14202b",
-    shoe: "runner",
-    badge: { top: "", bottom: "" },
-    bg: { desktop: s.imageUrl, mobile: s.imageUrl },
-    bgAlt: s.altText ?? undefined,
-    active: true,
-  }));
+  return slides.map((s, i) => {
+    const accent = heroAccent(i);
+    return {
+      id: s.id,
+      eyebrow: "",
+      title: s.title,
+      sub: s.subtitle ?? "",
+      cta: s.ctaLabel ?? "",
+      href: s.ctaHref ?? "",
+      disc: accent.disc,
+      ink: accent.ink,
+      upper: "#ffffff",
+      stripe: "#14202b",
+      shoe: "runner",
+      badge: { top: "", bottom: "" },
+      bg: { desktop: s.imageUrl, mobile: s.imageUrl },
+      bgAlt: s.altText ?? undefined,
+      active: true,
+    };
+  });
 }
