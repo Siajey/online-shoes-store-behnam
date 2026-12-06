@@ -48,6 +48,8 @@ export type HeroViewProps = {
   onSelect: (index: number) => void;
   onPrev: () => void;
   onNext: () => void;
+  /** اسلایدها خودکار عوض می‌شوند؛ پس تغییر متن را برای صفحه‌خوان اعلام نکن. */
+  autoRotating?: boolean;
 };
 
 function Tile({ tile }: { tile: AsideTile }) {
@@ -78,7 +80,14 @@ function Tile({ tile }: { tile: AsideTile }) {
   );
 }
 
-export function HeroView({ slides, index, onSelect, onPrev, onNext }: HeroViewProps) {
+export function HeroView({
+  slides,
+  index,
+  onSelect,
+  onPrev,
+  onNext,
+  autoRotating = false,
+}: HeroViewProps) {
   const slide = slides[index] ?? slides[0];
   if (!slide) return null;
   const many = slides.length > 1;
@@ -110,7 +119,7 @@ export function HeroView({ slides, index, onSelect, onPrev, onNext }: HeroViewPr
         )}
         <div className="relative flex flex-col gap-4 lg:flex-1 lg:flex-row lg:items-center lg:gap-8">
           <div
-            aria-live="polite"
+            aria-live={autoRotating ? "off" : "polite"}
             className="relative z-10 flex min-w-0 flex-1 flex-col items-start gap-3 lg:gap-5"
           >
             {slide.eyebrow && (
@@ -121,7 +130,10 @@ export function HeroView({ slides, index, onSelect, onPrev, onNext }: HeroViewPr
                     : "bg-surface-2 text-fg-secondary"
                 }`}
               >
-                <span className="size-2 rounded-full" style={{ background: slide.disc }} />
+                <span
+                  className="ring-line size-2 rounded-full ring-1"
+                  style={{ background: slide.disc }}
+                />
                 {slide.eyebrow}
               </span>
             )}
@@ -142,7 +154,7 @@ export function HeroView({ slides, index, onSelect, onPrev, onNext }: HeroViewPr
                 <Link
                   href={slide.href}
                   className={`${ctaBase} w-full lg:w-auto ${focus}`}
-                  style={{ background: slide.disc, color: "#0f1a24" }}
+                  style={{ background: slide.disc, color: slide.ink }}
                 >
                   {slide.cta}
                   <ArrowStart />
@@ -211,7 +223,7 @@ export function HeroView({ slides, index, onSelect, onPrev, onNext }: HeroViewPr
                   className={`flex h-11 w-11 items-center justify-center ${focus}`}
                 >
                   <span
-                    className="block h-2.5 rounded-full transition-[width] motion-reduce:transition-none"
+                    className={`ring-line block h-2.5 rounded-full transition-[width] motion-reduce:transition-none ${i === index ? "ring-1" : ""}`}
                     style={{
                       width: i === index ? 32 : 10,
                       background: i === index ? s.disc : "var(--line)",

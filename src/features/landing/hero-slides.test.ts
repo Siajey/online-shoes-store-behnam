@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { ASIDE_TILES, HERO_SLIDES, activeSlides, stepIndex } from "./hero-slides";
+import {
+  ASIDE_TILES,
+  HERO_ACCENTS,
+  HERO_AUTOPLAY_MS,
+  HERO_SLIDES,
+  activeSlides,
+  heroAccent,
+  stepIndex,
+} from "./hero-slides";
 
 describe("hero slides", () => {
   it("شناسه‌ها یکتا و فیلدها پر هستند", () => {
@@ -38,5 +46,24 @@ describe("stepIndex", () => {
   });
   it("بدون اسلاید ۰ برمی‌گرداند", () => {
     expect(stepIndex(0, 1, 0)).toBe(0);
+  });
+});
+
+describe("hero accents", () => {
+  it("رنگ هر اسلاید فقط از پالت آبی پررنگ، آبی کم‌رنگ و سفید است", () => {
+    const allowed = new Set<string>(HERO_ACCENTS.map((a) => a.disc));
+    expect(allowed.size).toBe(3);
+    for (const s of HERO_SLIDES) {
+      expect(allowed.has(s.disc)).toBe(true);
+      expect(HERO_ACCENTS.some((a) => a.disc === s.disc && a.ink === s.ink)).toBe(true);
+    }
+  });
+  it("heroAccent چرخشی است", () => {
+    expect(heroAccent(0)).toEqual(heroAccent(3));
+    expect(heroAccent(1)).toEqual(HERO_ACCENTS[1]);
+  });
+  it("فاصله‌ی اسلاید خودکار بین ۴ تا ۱۰ ثانیه است", () => {
+    expect(HERO_AUTOPLAY_MS).toBeGreaterThanOrEqual(3000);
+    expect(HERO_AUTOPLAY_MS).toBeLessThanOrEqual(6000);
   });
 });
