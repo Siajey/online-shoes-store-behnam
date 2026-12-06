@@ -105,7 +105,8 @@ body::before {
   --animate-shoe-shadow: shoe-shadow 0.45s ease-in-out infinite alternate;
   --animate-speed-line: speed-line 0.9s ease-in-out infinite;
   --animate-step: step 1s ease-in-out infinite;
-  --animate-sheen: sheen 5s ease-in-out infinite;
+  --animate-sheen: sheen 4.5s ease-in infinite;
+  --animate-blob: blob 9s ease-in-out infinite;
   --animate-aurora: aurora 8s ease-in-out infinite;
 
   @keyframes float {
@@ -197,12 +198,29 @@ body::before {
     }
   }
   @keyframes sheen {
-    0%,
-    55% {
-      transform: translateX(-250%) skewX(-18deg);
+    0% {
+      opacity: 1;
+      transform: translateX(250%) skewX(-18deg);
     }
+    12% {
+      opacity: 1;
+      transform: translateX(-600%) skewX(-18deg);
+    }
+    12.01%,
     100% {
-      transform: translateX(450%) skewX(-18deg);
+      opacity: 0;
+      transform: translateX(-600%) skewX(-18deg);
+    }
+  }
+  @keyframes blob {
+    0%,
+    100% {
+      border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%;
+      transform: rotate(0deg) translateY(0);
+    }
+    50% {
+      border-radius: 60% 40% 38% 62% / 58% 62% 38% 42%;
+      transform: rotate(14deg) translateY(-8px);
     }
   }
   @keyframes aurora {
