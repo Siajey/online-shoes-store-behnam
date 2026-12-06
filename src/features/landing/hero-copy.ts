@@ -8,5 +8,8 @@ export const heroCopy = {
   next: "اسلاید بعدی",
   prev: "اسلاید قبلی",
   goTo: (n: number) => `رفتن به اسلاید ${toPersianDigits(n)}`,
+  hotEyebrow: "خبر داغ · تخفیف ویژه",
+  bestEyebrow: "پرفروش‌ترین",
+  hotCta: "دیدن محصول",
   shoeAlt: "تصویر کفش ورزشی",
 } as const;

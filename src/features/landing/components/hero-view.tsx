@@ -1,6 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
+import { formatPrice, toPersianDigits } from "@/lib/format";
 import { landingCopy } from "../copy";
 import { heroCopy as t } from "../hero-copy";
+import { isProductTile, type AsideItem, type ProductTile } from "../hero-aside";
 import { ASIDE_TILES, type AsideTile, type HeroSlide } from "../hero-slides";
 import { HeroShoe } from "./hero-shoe";
 
@@ -50,7 +53,75 @@ export type HeroViewProps = {
   onNext: () => void;
   /** اسلایدها خودکار عوض می‌شوند؛ پس تغییر متن را برای صفحه‌خوان اعلام نکن. */
   autoRotating?: boolean;
+  /** دو کارت کنار اسلایدر؛ پیش‌فرض کارت‌های ثابت. */
+  aside?: readonly AsideItem[];
 };
+
+function ProductAsideTile({ tile }: { tile: ProductTile }) {
+  const brand = tile.tone === "brand";
+  return (
+    <Link
+      href={tile.href}
+      className={`rounded-sheet relative flex min-w-65 snap-start flex-col gap-4 overflow-hidden p-5 lg:min-w-0 lg:flex-1 lg:p-6 ${
+        brand ? "bg-brand text-on-brand" : "bg-surface-2 text-fg"
+      } ${focus}`}
+    >
+      <span className="flex items-center justify-between gap-2">
+        <span
+          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-bold ${
+            brand ? "bg-white/20" : "bg-brand text-on-brand"
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className="size-2 rounded-full bg-current motion-safe:animate-pulse"
+          />
+          {tile.eyebrow}
+        </span>
+        {tile.discountLabel && (
+          <span className="bg-danger rounded-full px-3 py-1 text-[13px] font-extrabold text-white">
+            {toPersianDigits(tile.discountLabel)}
+          </span>
+        )}
+      </span>
+      <span className="flex items-center gap-4 lg:flex-col lg:items-stretch lg:gap-3">
+        <span className="bg-surface relative block size-24 shrink-0 overflow-hidden rounded-2xl lg:aspect-[4/3] lg:size-auto">
+          {tile.imageUrl && (
+            <Image
+              src={tile.imageUrl}
+              alt=""
+              fill
+              unoptimized
+              sizes="(min-width: 60rem) 320px, 96px"
+              className="object-cover"
+            />
+          )}
+        </span>
+        <span className="flex min-w-0 flex-col gap-1.5">
+          <span className="line-clamp-2 text-base leading-relaxed font-extrabold lg:text-lg">
+            {tile.title}
+          </span>
+          <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className="text-base font-extrabold">{formatPrice(tile.price)}</span>
+            {tile.originalPrice && (
+              <span
+                className={`text-sm line-through ${brand ? "opacity-75" : "text-fg-secondary"}`}
+              >
+                {formatPrice(tile.originalPrice, { unit: false })}
+              </span>
+            )}
+          </span>
+        </span>
+      </span>
+      <span
+        className={`mt-auto inline-flex items-center gap-2 text-[15px] font-bold ${brand ? "" : "text-brand"}`}
+      >
+        {tile.cta}
+        <ArrowStart />
+      </span>
+    </Link>
+  );
+}
 
 function Tile({ tile }: { tile: AsideTile }) {
   const brand = tile.tone === "brand";
@@ -87,6 +158,7 @@ export function HeroView({
   onPrev,
   onNext,
   autoRotating = false,
+  aside = ASIDE_TILES,
 }: HeroViewProps) {
   const slide = slides[index] ?? slides[0];
   if (!slide) return null;
@@ -248,9 +320,13 @@ export function HeroView({
         aria-label={t.asideLabel}
         className="-mx-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:w-80 lg:snap-none lg:flex-col lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0"
       >
-        {ASIDE_TILES.map((tile) => (
-          <Tile key={tile.id} tile={tile} />
-        ))}
+        {aside.map((tile) =>
+          isProductTile(tile) ? (
+            <ProductAsideTile key={tile.id} tile={tile} />
+          ) : (
+            <Tile key={tile.id} tile={tile} />
+          ),
+        )}
       </aside>
     </div>
   );

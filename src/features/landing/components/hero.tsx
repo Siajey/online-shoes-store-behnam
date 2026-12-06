@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { HERO_AUTOPLAY_MS, activeSlides, stepIndex, type HeroSlide } from "../hero-slides";
+import type { AsideItem } from "../hero-aside";
 import { HeroView } from "./hero-view";
 
 const DEFAULT_SLIDES = activeSlides();
@@ -12,7 +13,13 @@ const DEFAULT_SLIDES = activeSlides();
  * اسلاید خودکار عوض می‌شود؛ با ماوس، لمس یا فوکوس روی هیرو متوقف می‌شود و اگر کاربر
  * کاهش حرکت را خواسته باشد اصلاً خودکار نیست.
  */
-export function Hero({ slides = DEFAULT_SLIDES }: { slides?: readonly HeroSlide[] }) {
+export function Hero({
+  slides = DEFAULT_SLIDES,
+  aside,
+}: {
+  slides?: readonly HeroSlide[];
+  aside?: readonly AsideItem[];
+}) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const many = slides.length > 1;
@@ -43,6 +50,7 @@ export function Hero({ slides = DEFAULT_SLIDES }: { slides?: readonly HeroSlide[
         onPrev={() => step(-1)}
         onNext={() => step(1)}
         autoRotating={many && !paused}
+        aside={aside}
       />
     </div>
   );
