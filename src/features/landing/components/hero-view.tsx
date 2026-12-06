@@ -1,6 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
+import { formatPrice, toPersianDigits } from "@/lib/format";
 import { landingCopy } from "../copy";
 import { heroCopy as t } from "../hero-copy";
+import { isProductTile, type AsideItem, type ProductTile } from "../hero-aside";
 import { ASIDE_TILES, type AsideTile, type HeroSlide } from "../hero-slides";
 import { HeroShoe } from "./hero-shoe";
 
@@ -40,6 +43,65 @@ const Chevron = ({ dir }: { dir: "next" | "prev" }) => (
   </svg>
 );
 
+/**
+ * کارت شیشه‌ای (glassmorphism): پانل تقریباً بی‌رنگ با تاری قوی، لبه‌ی نازک روشن و بازتاب گوشه.
+ * رنگ را «حباب‌های» پشت کارت (GlassOrbs) می‌دهند که از لبه‌ی کارت بیرون زده‌اند و از پشت شیشه تار دیده می‌شوند.
+ * شفافیت: from-white/30 و to-white/5 ؛ تاری: backdrop-blur-xl ؛ لبه: border-white/50.
+ */
+const glassPanel =
+  "relative isolate flex flex-1 flex-col overflow-hidden rounded-sheet border border-white/50 bg-linear-to-br from-white/30 to-white/5 text-fg backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_1px_24px_-1px_rgb(0_0_0/0.10)]";
+
+/** بازتاب نور گوشه‌ی بالا + برقی که هر چند ثانیه می‌گذرد (با کاهش حرکت برق نمی‌آید). */
+const Reflection = ({ delay = 0 }: { delay?: number }) => (
+  <>
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgb(255_255_255/0.5),transparent_45%)]"
+    />
+    <span
+      aria-hidden="true"
+      className="motion-safe:animate-sheen pointer-events-none absolute inset-y-0 start-0 -z-10 hidden w-1/6 bg-linear-to-r from-transparent via-white/40 to-transparent opacity-0 [animation-fill-mode:both] motion-safe:block"
+      style={{ animationDelay: `${delay}s` }}
+    />
+  </>
+);
+
+/**
+ * شکل‌های رنگی پشت شیشه (آبی و سفید): یک لکه‌ی نرم که آرام شکلش عوض می‌شود،
+ * یک مربع گوشه‌گرد چرخیده و یک حلقه‌ی نازک. بخشی از آن‌ها از لبه‌ی کارت بیرون است.
+ * `flip` جای شکل‌ها را در کارت دوم عوض می‌کند تا دو کارت شبیه هم نباشند.
+ */
+function GlassOrbs({ flip }: { flip: boolean }) {
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className={`from-brand to-brand/30 motion-safe:animate-blob pointer-events-none absolute -top-5 -z-10 size-28 bg-linear-to-br lg:size-32 ${
+          flip ? "-start-4" : "-end-4"
+        }`}
+        style={{ borderRadius: "42% 58% 63% 37% / 45% 40% 60% 55%" }}
+      />
+      <span
+        aria-hidden="true"
+        className={`to-brand/40 motion-safe:animate-drift pointer-events-none absolute -bottom-4 -z-10 size-16 rotate-12 rounded-2xl bg-linear-to-tr from-white/90 shadow-[0_0_0_1px_rgb(255_255_255/0.6)] lg:size-20 ${
+          flip ? "end-6" : "start-6"
+        }`}
+      />
+      <span
+        aria-hidden="true"
+        className={`border-brand/50 motion-safe:animate-float pointer-events-none absolute top-1/2 -z-10 size-10 rounded-full border-2 ${
+          flip ? "-end-3" : "-start-3"
+        }`}
+      />
+    </>
+  );
+}
+
+const glassChip =
+  "inline-flex items-center gap-1.5 rounded-full border border-white/50 bg-white/30 px-3 py-1 text-[13px] font-bold backdrop-blur-md";
+const glassCta =
+  "mt-auto inline-flex w-fit items-center gap-2 rounded-full border border-white/50 bg-white/30 px-4 py-2 text-[15px] font-bold backdrop-blur-md";
+
 const roundBtn = `bg-surface-2 border-line text-fg flex size-11 items-center justify-center rounded-full border ${focus}`;
 
 export type HeroViewProps = {
@@ -50,33 +112,87 @@ export type HeroViewProps = {
   onNext: () => void;
   /** اسلایدها خودکار عوض می‌شوند؛ پس تغییر متن را برای صفحه‌خوان اعلام نکن. */
   autoRotating?: boolean;
+  /** دو کارت کنار اسلایدر؛ پیش‌فرض کارت‌های ثابت. */
+  aside?: readonly AsideItem[];
 };
 
-function Tile({ tile }: { tile: AsideTile }) {
-  const brand = tile.tone === "brand";
+const slot = "relative isolate flex min-w-65 snap-start lg:min-w-0 lg:flex-1";
+
+function ProductAsideTile({ tile, delay }: { tile: ProductTile; delay: number }) {
   return (
-    <Link
-      href={tile.href}
-      className={`rounded-sheet flex min-w-65 snap-start flex-col justify-between gap-5 p-6 lg:min-w-0 lg:flex-1 lg:p-7 ${
-        brand ? "bg-brand text-on-brand" : "bg-surface-2 text-fg"
-      } ${focus}`}
-    >
-      <span className="flex flex-col gap-2">
-        <span className={`text-sm font-bold ${brand ? "" : "text-ok"}`}>{tile.eyebrow}</span>
-        <span className="text-lg leading-relaxed font-extrabold lg:text-2xl">{tile.title}</span>
-        <span
-          className={`hidden text-[15px] leading-8 lg:block ${brand ? "" : "text-fg-secondary"}`}
-        >
-          {tile.text}
+    <div className={slot}>
+      <GlassOrbs flip={tile.tone === "brand"} />
+      <Link href={tile.href} className={`${glassPanel} gap-4 p-5 lg:p-6 ${focus}`}>
+        <Reflection delay={delay} />
+        <span className="flex items-center justify-between gap-2">
+          <span className={glassChip}>
+            <span
+              aria-hidden="true"
+              className="bg-danger size-2 rounded-full motion-safe:animate-pulse"
+            />
+            {tile.eyebrow}
+          </span>
+          {tile.discountLabel && (
+            <span className="bg-danger rounded-full px-3 py-1 text-[13px] font-extrabold text-white">
+              {toPersianDigits(tile.discountLabel)}
+            </span>
+          )}
         </span>
-      </span>
-      <span
-        className={`inline-flex items-center gap-2 text-[15px] font-bold ${brand ? "" : "text-brand"}`}
-      >
-        {tile.cta}
-        <ArrowStart />
-      </span>
-    </Link>
+        <span className="flex items-center gap-4 lg:flex-col lg:items-stretch lg:gap-3">
+          <span className="relative block size-24 shrink-0 overflow-hidden rounded-2xl border border-white/50 bg-white/30 lg:aspect-[4/3] lg:size-auto">
+            {tile.imageUrl && (
+              <Image
+                src={tile.imageUrl}
+                alt=""
+                fill
+                unoptimized
+                sizes="(min-width: 60rem) 320px, 96px"
+                className="object-cover"
+              />
+            )}
+          </span>
+          <span className="flex min-w-0 flex-col gap-1.5">
+            <span className="line-clamp-2 text-base leading-relaxed font-extrabold lg:text-lg">
+              {tile.title}
+            </span>
+            <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="text-base font-extrabold">{formatPrice(tile.price)}</span>
+              {tile.originalPrice && (
+                <span className="text-fg-secondary text-sm line-through">
+                  {formatPrice(tile.originalPrice, { unit: false })}
+                </span>
+              )}
+            </span>
+          </span>
+        </span>
+        <span className={glassCta}>
+          {tile.cta}
+          <ArrowStart />
+        </span>
+      </Link>
+    </div>
+  );
+}
+
+function Tile({ tile, delay }: { tile: AsideTile; delay: number }) {
+  return (
+    <div className={slot}>
+      <GlassOrbs flip={tile.tone === "brand"} />
+      <Link href={tile.href} className={`${glassPanel} justify-between gap-5 p-6 lg:p-7 ${focus}`}>
+        <Reflection delay={delay} />
+        <span className="flex flex-col gap-2">
+          <span className="text-sm font-bold">{tile.eyebrow}</span>
+          <span className="text-lg leading-relaxed font-extrabold lg:text-2xl">{tile.title}</span>
+          <span className="text-fg-secondary hidden text-[15px] leading-8 lg:block">
+            {tile.text}
+          </span>
+        </span>
+        <span className={glassCta}>
+          {tile.cta}
+          <ArrowStart />
+        </span>
+      </Link>
+    </div>
   );
 }
 
@@ -87,6 +203,7 @@ export function HeroView({
   onPrev,
   onNext,
   autoRotating = false,
+  aside = ASIDE_TILES,
 }: HeroViewProps) {
   const slide = slides[index] ?? slides[0];
   if (!slide) return null;
@@ -246,11 +363,15 @@ export function HeroView({
 
       <aside
         aria-label={t.asideLabel}
-        className="-mx-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:w-80 lg:snap-none lg:flex-col lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0"
+        className="relative isolate -mx-4 -my-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto px-4 py-4 lg:mx-0 lg:my-0 lg:w-80 lg:snap-none lg:flex-col lg:gap-5 lg:overflow-visible lg:px-0 lg:py-0"
       >
-        {ASIDE_TILES.map((tile) => (
-          <Tile key={tile.id} tile={tile} />
-        ))}
+        {aside.map((tile, i) =>
+          isProductTile(tile) ? (
+            <ProductAsideTile key={tile.id} tile={tile} delay={i * 2.5} />
+          ) : (
+            <Tile key={tile.id} tile={tile} delay={i * 2.5} />
+          ),
+        )}
       </aside>
     </div>
   );
