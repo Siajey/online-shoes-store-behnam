@@ -43,6 +43,21 @@ const Chevron = ({ dir }: { dir: "next" | "prev" }) => (
   </svg>
 );
 
+/** ظاهر شیشه‌ای کارت‌های کنار اسلایدر: نیمه‌شفاف، تاری پشت، لبه‌ی روشن. */
+const glassTile = (brand: boolean) =>
+  `relative isolate overflow-hidden border border-white/30 backdrop-blur-xl shadow-[inset_0_1px_0_rgb(255_255_255/0.45),0_10px_30px_rgb(0_0_0/0.10)] transition-transform motion-safe:hover:-translate-y-0.5 ${
+    brand ? "bg-brand/75 text-on-brand" : "bg-surface-2/60 text-fg"
+  }`;
+
+/** برق ملایی که هر چند ثانیه روی کارت می‌گذرد؛ با کاهش حرکت نمایش داده نمی‌شود. */
+const Sheen = ({ delay = 0 }: { delay?: number }) => (
+  <span
+    aria-hidden="true"
+    className="motion-safe:animate-sheen pointer-events-none absolute inset-y-0 start-0 -z-10 hidden w-1/4 bg-linear-to-r from-transparent via-white/35 to-transparent motion-safe:block"
+    style={{ animationDelay: `${delay}s` }}
+  />
+);
+
 const roundBtn = `bg-surface-2 border-line text-fg flex size-11 items-center justify-center rounded-full border ${focus}`;
 
 export type HeroViewProps = {
@@ -57,15 +72,14 @@ export type HeroViewProps = {
   aside?: readonly AsideItem[];
 };
 
-function ProductAsideTile({ tile }: { tile: ProductTile }) {
+function ProductAsideTile({ tile, delay }: { tile: ProductTile; delay: number }) {
   const brand = tile.tone === "brand";
   return (
     <Link
       href={tile.href}
-      className={`rounded-sheet relative flex min-w-65 snap-start flex-col gap-4 overflow-hidden p-5 lg:min-w-0 lg:flex-1 lg:p-6 ${
-        brand ? "bg-brand text-on-brand" : "bg-surface-2 text-fg"
-      } ${focus}`}
+      className={`rounded-sheet flex min-w-65 snap-start flex-col gap-4 p-5 lg:min-w-0 lg:flex-1 lg:p-6 ${glassTile(brand)} ${focus}`}
     >
+      <Sheen delay={delay} />
       <span className="flex items-center justify-between gap-2">
         <span
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-bold ${
@@ -123,15 +137,14 @@ function ProductAsideTile({ tile }: { tile: ProductTile }) {
   );
 }
 
-function Tile({ tile }: { tile: AsideTile }) {
+function Tile({ tile, delay }: { tile: AsideTile; delay: number }) {
   const brand = tile.tone === "brand";
   return (
     <Link
       href={tile.href}
-      className={`rounded-sheet flex min-w-65 snap-start flex-col justify-between gap-5 p-6 lg:min-w-0 lg:flex-1 lg:p-7 ${
-        brand ? "bg-brand text-on-brand" : "bg-surface-2 text-fg"
-      } ${focus}`}
+      className={`rounded-sheet flex min-w-65 snap-start flex-col justify-between gap-5 p-6 lg:min-w-0 lg:flex-1 lg:p-7 ${glassTile(brand)} ${focus}`}
     >
+      <Sheen delay={delay} />
       <span className="flex flex-col gap-2">
         <span className={`text-sm font-bold ${brand ? "" : "text-ok"}`}>{tile.eyebrow}</span>
         <span className="text-lg leading-relaxed font-extrabold lg:text-2xl">{tile.title}</span>
@@ -318,13 +331,21 @@ export function HeroView({
 
       <aside
         aria-label={t.asideLabel}
-        className="-mx-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:w-80 lg:snap-none lg:flex-col lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0"
+        className="relative isolate -mx-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:w-80 lg:snap-none lg:flex-col lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0"
       >
-        {aside.map((tile) =>
+        <span
+          aria-hidden="true"
+          className="bg-brand motion-safe:animate-aurora pointer-events-none absolute start-1/4 -top-6 -z-20 size-40 rounded-full opacity-40 blur-3xl"
+        />
+        <span
+          aria-hidden="true"
+          className="bg-danger motion-safe:animate-aurora pointer-events-none absolute end-1/4 -bottom-6 -z-20 size-36 rounded-full opacity-25 blur-3xl [animation-delay:-4s]"
+        />
+        {aside.map((tile, i) =>
           isProductTile(tile) ? (
-            <ProductAsideTile key={tile.id} tile={tile} />
+            <ProductAsideTile key={tile.id} tile={tile} delay={i * 2.5} />
           ) : (
-            <Tile key={tile.id} tile={tile} />
+            <Tile key={tile.id} tile={tile} delay={i * 2.5} />
           ),
         )}
       </aside>
