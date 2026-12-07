@@ -24,7 +24,15 @@ export type AdminProductDetailDto = {
   status: string;
   categoryId: string | null;
   brandId: string | null;
-  details: { gender: string; material: string | null } | null;
+  details: {
+    gender: string;
+    upperMaterial?: string | null;
+    soleMaterial?: string | null;
+    usage?: string | null;
+    countryOfOrigin?: string | null;
+    closureType?: string | null;
+    weightGrams?: number | null;
+  } | null;
   publishedAt: string | null;
   variants?: AdminVariantDto[];
   /** تصاویر گالری؛ url آدرس کامل ساخته‌شده‌ی بک‌اند است. */
@@ -56,7 +64,13 @@ export type AdminProductDetail = {
   categoryId: string;
   brandId: string;
   gender: string;
-  material: string;
+  upperMaterial: string;
+  soleMaterial: string;
+  usage: string;
+  countryOfOrigin: string;
+  closureType: string;
+  /** وزن یک جفت (گرم)؛ خالی یعنی ثبت نشده */
+  weightGrams: string;
   /** بعد از اولین انتشار slug قفل می‌شود */
   slugLocked: boolean;
   variants: AdminVariant[];
@@ -100,7 +114,12 @@ export function toProductDetail(
     categoryId: d.categoryId ?? "",
     brandId: d.brandId ?? "",
     gender: d.details?.gender ?? "",
-    material: d.details?.material ?? "",
+    upperMaterial: d.details?.upperMaterial ?? "",
+    soleMaterial: d.details?.soleMaterial ?? "",
+    usage: d.details?.usage ?? "",
+    countryOfOrigin: d.details?.countryOfOrigin ?? "",
+    closureType: d.details?.closureType ?? "",
+    weightGrams: d.details?.weightGrams != null ? String(d.details.weightGrams) : "",
     slugLocked: d.publishedAt !== null,
     variants: (d.variants ?? []).map(toVariant),
     images: [...(d.images ?? [])]
@@ -121,6 +140,11 @@ export function toFormInput(p: AdminProductDetail): ProductFormInput {
     categoryId: p.categoryId,
     brandId: p.brandId,
     gender: p.gender,
-    material: p.material,
+    upperMaterial: p.upperMaterial,
+    soleMaterial: p.soleMaterial,
+    usage: p.usage,
+    countryOfOrigin: p.countryOfOrigin,
+    closureType: p.closureType,
+    weightGrams: p.weightGrams,
   };
 }

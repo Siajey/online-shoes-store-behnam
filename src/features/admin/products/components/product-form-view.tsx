@@ -7,7 +7,13 @@ import { Select, type SelectOption } from "@/components/ui/select";
 import { StateMessage } from "@/components/ui/state-message";
 import { formatPrice, toPersianDigits } from "@/lib/format";
 import type { AdminVariant } from "../detail";
-import { GENDERS, GENDER_LABEL, type ProductFormErrors, type ProductFormInput } from "../form";
+import {
+  GENDERS,
+  GENDER_LABEL,
+  SHOE_TEXT_KEYS,
+  type ProductFormErrors,
+  type ProductFormInput,
+} from "../form";
 import { productFormCopy as t } from "../form-copy";
 import { ACTION_LABEL, STATUS_BADGE, STATUS_LABEL, allowedActions } from "../status";
 import type { ProductStatus, StatusAction } from "../types";
@@ -179,11 +185,28 @@ export function ProductFormView({
                 error={message("gender")}
                 onChange={(e) => set({ gender: e.target.value })}
               />
+            </div>
+          </Card>
+          <Card title={t.shoeDetails}>
+            <p className="text-fg-muted -mt-2 text-sm">{t.shoeDetailsNote}</p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {SHOE_TEXT_KEYS.map((key) => (
+                <Input
+                  key={key}
+                  label={t[key]}
+                  value={values[key]}
+                  error={message(key)}
+                  onChange={(e) => set({ [key]: e.target.value } as Partial<ProductFormInput>)}
+                />
+              ))}
               <Input
-                label={t.material}
-                value={values.material}
-                error={message("material")}
-                onChange={(e) => set({ material: e.target.value })}
+                label={t.weightGrams}
+                hint={t.weightHint}
+                ltr
+                inputMode="numeric"
+                value={values.weightGrams}
+                error={message("weightGrams")}
+                onChange={(e) => set({ weightGrams: e.target.value })}
               />
             </div>
           </Card>

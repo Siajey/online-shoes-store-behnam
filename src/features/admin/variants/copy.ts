@@ -35,6 +35,8 @@ export const variantsCopy = {
     product: "محصول (اختیاری)",
     noProduct: "بدون محصول",
     productHint: "فقط ۵۰ محصول اول فهرست نشان داده می‌شود.",
+    attachHint:
+      "این تنوع هنوز به محصولی وصل نیست. اگر محصولی انتخاب کنید به آن وصل می‌شود (اتصال به‌تنهایی همگام‌سازی Dasht را متوقف نمی‌کند). برای جابه‌جایی بعدی از «انتقال» استفاده کنید.",
     attributes: "ویژگی‌ها",
     attrName: "نام ویژگی (مثلاً size)",
     attrValue: "مقدار (مثلاً 42)",
@@ -76,6 +78,7 @@ export const variantsCopy = {
   unpublished: (n: string) => `${n} محصول چون تنوع فعالی نداشت، به‌طور خودکار از انتشار خارج شد.`,
   released: "override آزاد شد و تنوع دوباره زیر نظر حسابداری است.",
   deleted: "تنوع حذف شد.",
+  attached: "تنوع به محصول وصل شد.",
   errors: {
     required: "این فیلد الزامی است.",
     tooLong: "متن بیش از حد مجاز است.",
@@ -86,6 +89,8 @@ export const variantsCopy = {
   codes: {
     VARIANT_NOT_FOUND: "این تنوع دیگر وجود ندارد.",
     PRODUCT_NOT_FOUND: "محصول انتخاب‌شده پیدا نشد.",
+    VARIANT_ALREADY_ASSIGNED: "این تنوع از قبل به محصول دیگری وصل است؛ از «انتقال» استفاده کنید.",
+    PRODUCT_ARCHIVED: "محصول انتخاب‌شده بایگانی است و تنوع به آن وصل نمی‌شود.",
     VARIANT_NOT_DELETABLE: "این تنوع قابل حذف نیست؛ به‌جای آن غیرفعالش کنید.",
     VARIANT_NOT_OVERRIDDEN: "این تنوع override فعالی ندارد.",
     VARIANT_INVALID_PRICE: "قیمت نامعتبر است.",

@@ -15,7 +15,7 @@ const dto = {
   status: "draft",
   categoryId: null,
   brandId: null,
-  details: { gender: "men", material: null },
+  details: { gender: "men", upperMaterial: null },
   publishedAt: null,
   variants: [],
 };
@@ -26,7 +26,12 @@ const payload: ProductPayload = {
   categoryId: null,
   brandId: null,
   gender: "men",
-  material: null,
+  upperMaterial: "چرم",
+  soleMaterial: null,
+  usage: null,
+  countryOfOrigin: null,
+  closureType: null,
+  weightGrams: 650,
 };
 
 beforeEach(() => Object.values(api).forEach((fn) => vi.mocked(fn).mockReset()));
@@ -45,13 +50,26 @@ describe("detail api", () => {
       { body: { type: "shoe", ...payload } },
     ]);
   });
-  it("ویرایش: gender و material زیر shoe و slug فقط در صورت تغییر", async () => {
+  it("ویرایش: مشخصات کفش زیر shoe (null یعنی پاک‌کردن) و slug فقط در صورت تغییر", async () => {
     vi.mocked(api.patch).mockResolvedValue(ok(dto) as never);
     await updateProduct("p1", payload, { slug: "a", slugLocked: false });
     const body1 = (
       vi.mocked(api.patch).mock.calls[0][1] as unknown as { body: Record<string, unknown> }
     ).body;
-    expect(body1).toMatchObject({ name: "ک", slug: "b", shoe: { gender: "men", material: null } });
+    expect(body1).toMatchObject({
+      name: "ک",
+      slug: "b",
+      shoe: {
+        gender: "men",
+        upperMaterial: "چرم",
+        soleMaterial: null,
+        usage: null,
+        countryOfOrigin: null,
+        closureType: null,
+        weightGrams: 650,
+      },
+    });
+    expect(body1).not.toHaveProperty("upperMaterial");
     expect(body1).not.toHaveProperty("gender");
 
     await updateProduct("p1", payload, { slug: "b", slugLocked: false });

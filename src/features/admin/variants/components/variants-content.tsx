@@ -21,7 +21,7 @@ import {
   type VariantFilters,
   type VariantInput,
 } from "../types";
-import { validateVariant, type VariantErrors } from "../validation";
+import { changedFields, validateVariant, type VariantErrors } from "../validation";
 import {
   FilterBar,
   VariantForm,
@@ -79,10 +79,11 @@ export function VariantsContent() {
     };
   }, [filters, reloadKey]);
 
-  // فهرست محصولات برای اتصال تنوع جدید؛ فقط وقتی فرم «جدید» باز است.
-  const adding = mode.kind === "add";
+  // فهرست محصولات برای اتصال؛ فقط وقتی فرم «جدید» یا ویرایشِ تنوعِ بدون محصول باز است.
+  const needsProducts =
+    mode.kind === "add" || (mode.kind === "edit" && mode.variant.productId === null);
   useEffect(() => {
-    if (!adding) return;
+    if (!needsProducts) return;
     let cancelled = false;
     fetchAdminProducts({ limit: 50 })
       .then((page) => {
@@ -94,7 +95,7 @@ export function VariantsContent() {
     return () => {
       cancelled = true;
     };
-  }, [adding]);
+  }, [needsProducts]);
 
   function restart() {
     setList({ status: "loading" });
@@ -142,10 +143,24 @@ export function VariantsContent() {
     setSaving(true);
     try {
       if (mode.kind === "edit") {
-        const res = await editVariant(mode.variant.id, result.value);
+        const attachTo = mode.variant.productId === null ? values.productId : "";
+        // فقط تغییرها فرستاده می‌شود تا اتصال به‌تنهایی override دستی نسازد.
+        const patch = {
+          ...changedFields(mode.variant, result.value),
+          ...(attachTo ? { productId: attachTo } : {}),
+        };
+        if (Object.keys(patch).length === 0) {
+          setMode({ kind: "list" });
+          return;
+        }
+        const res = await editVariant(mode.variant.id, patch);
         replace(res.variant);
         announceUnpublished(res.unpublishedProductIds);
         setMode({ kind: "list" });
+        if (attachTo) {
+          setNotice(t.attached);
+          restart();
+        }
       } else {
         await createVariant({
           ...result.value,
