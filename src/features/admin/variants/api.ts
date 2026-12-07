@@ -34,8 +34,14 @@ export async function createVariant(
 
 export type EditResult = { variant: AdminVariant; unpublishedProductIds: string[] };
 
-/** ویرایش (حداقل یک فیلد). تنوع داشت با ویرایش «override دستی» می‌گیرد. */
-export async function editVariant(id: string, patch: Partial<VariantPayload>): Promise<EditResult> {
+/**
+ * ویرایش (حداقل یک فیلد). تنوع Dasht با ویرایش داده «override دستی» می‌گیرد.
+ * productId فقط برای تنوعِ بدون محصول است؛ اتصال به‌تنهایی override نمی‌سازد.
+ */
+export async function editVariant(
+  id: string,
+  patch: Partial<VariantPayload> & { productId?: string },
+): Promise<EditResult> {
   const res = await api.patch<EditVariantResultDto>(`/admin/variants/${encodeURIComponent(id)}`, {
     body: patch,
   });

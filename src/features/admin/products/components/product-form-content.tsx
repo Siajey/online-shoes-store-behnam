@@ -32,7 +32,8 @@ type Load =
       product: AdminProductDetail | null;
     };
 
-const messageOf = (e: unknown, fallback: string) => (isApiRequestError(e) ? e.message : fallback);
+const messageOf = (e: unknown, fallback: string) =>
+  isApiRequestError(e) ? (t.codes[e.code] ?? e.message) : fallback;
 
 /** productId نبود یعنی «محصول جدید». */
 export function ProductFormContent({ productId }: { productId?: string }) {

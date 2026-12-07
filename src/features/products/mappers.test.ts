@@ -72,6 +72,33 @@ describe("toProductDetail", () => {
     expect(p.images).toEqual(["https://cdn.example.com/a.webp", "https://cdn.example.com/b.webp"]);
     expect(p.description).toBe("توضیح");
   });
+  it("مشخصات کفش: فقط مقدارهای موجود، به ترتیب و با وزن فارسی", () => {
+    const p = toProductDetail({
+      ...detail,
+      details: {
+        gender: "men",
+        upperMaterial: "چرم طبیعی",
+        soleMaterial: " ",
+        usage: "روزمره",
+        countryOfOrigin: null,
+        closureType: "بندی",
+        weightGrams: 650,
+      },
+    });
+    const specs = p.specs ?? [];
+    expect(specs.map((x) => x.label).slice(0, 5)).toEqual([
+      "جنس رویه",
+      "کاربرد",
+      "نوع بسته‌شدن",
+      "وزن (یک جفت)",
+      "جنسیت",
+    ]);
+    expect(specs.find((x) => x.label === "وزن (یک جفت)")?.value).toBe("۶۵۰ گرم");
+  });
+  it("محصول قدیمی با details خالی بدون خطا نمایش داده می‌شود", () => {
+    const p = toProductDetail({ ...detail, details: { gender: "men" } });
+    expect(p.specs?.map((x) => x.label)).toContain("جنسیت");
+  });
   it("بدون ترکیب: variants ندارد", () => {
     expect(toProductDetail({ ...detail, variants: [] }).variants).toBeUndefined();
   });

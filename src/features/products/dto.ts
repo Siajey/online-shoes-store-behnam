@@ -36,7 +36,15 @@ export type ProductListItemDto = {
   minPrice: number | null;
   maxPrice: number | null;
   inStock: boolean;
-  details: { gender?: string; material?: string | null } | null;
+  details: {
+    gender?: string;
+    upperMaterial?: string | null;
+    soleMaterial?: string | null;
+    usage?: string | null;
+    countryOfOrigin?: string | null;
+    closureType?: string | null;
+    weightGrams?: number | null;
+  } | null;
   /** گزینه‌های محصول مثل { "رنگ": ["مشکی"] }؛ اگر بک‌اند در لیست بفرستد، رنگ‌ها روی کارت می‌آید. */
   options?: Record<string, string[]>;
   /** تخفیف واقعی و برچسب‌ها؛ در پاسخ‌های قدیمی‌تر ممکن است نباشد. */

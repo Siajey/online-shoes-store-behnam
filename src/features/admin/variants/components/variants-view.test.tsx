@@ -1,7 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { AdminVariant } from "../types";
-import { VariantList } from "./variants-view";
+import { EMPTY_INPUT } from "../types";
+import { VariantForm, VariantList } from "./variants-view";
 
 const base: AdminVariant = {
   id: "1",
@@ -47,5 +48,31 @@ describe("VariantList", () => {
     expect(html).toContain("غیرفعال‌سازی");
     expect(html).toContain("آزادسازی override");
     expect(html).not.toMatch(/>حذف</);
+  });
+});
+
+describe("VariantForm: اتصال به محصول", () => {
+  const renderForm = (editing: AdminVariant | null) =>
+    renderToStaticMarkup(
+      <VariantForm
+        editing={editing}
+        values={EMPTY_INPUT}
+        errors={{}}
+        pending={false}
+        products={[{ value: "p1", label: "کفش نایک" }]}
+        onChange={noop}
+        onSubmit={noop}
+        onCancel={noop}
+      />,
+    );
+
+  it("ویرایش تنوعِ بدون محصول: انتخاب محصول و توضیح اتصال را نشان می‌دهد", () => {
+    const html = renderForm(base);
+    expect(html).toContain("محصول (اختیاری)");
+    expect(html).toContain("کفش نایک");
+    expect(html).toContain("انتقال");
+  });
+  it("ویرایش تنوعِ وصل‌شده: انتخاب محصول ندارد", () => {
+    expect(renderForm({ ...base, productId: "p9" })).not.toContain("محصول (اختیاری)");
   });
 });

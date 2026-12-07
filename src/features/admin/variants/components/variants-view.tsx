@@ -306,10 +306,10 @@ export function VariantForm({
           onChange={(e) => onChange({ ...values, stock: e.target.value })}
         />
       </div>
-      {!editing && (
+      {(!editing || editing.productId === null) && (
         <Select
           label={t.fields.product}
-          hint={t.fields.productHint}
+          hint={editing ? t.fields.attachHint : t.fields.productHint}
           placeholder={t.fields.noProduct}
           value={values.productId}
           options={products}

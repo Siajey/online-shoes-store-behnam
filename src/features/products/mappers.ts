@@ -120,8 +120,18 @@ const GENDER_LABELS: Record<string, string> = {
 /** مشخصات قابل‌نمایش از details و دسته؛ فقط مقدار موجود می‌آید (چیزی ساختگی نیست). */
 function specsOf(dto: ProductListItemDto, categoryName?: string): Product["specs"] {
   const specs: { label: string; value: string }[] = [];
-  const material = dto.details?.material?.trim();
-  if (material) specs.push({ label: "جنس", value: material });
+  const d = dto.details;
+  const text = (label: string, raw?: string | null) => {
+    const value = raw?.trim();
+    if (value) specs.push({ label, value });
+  };
+  text("جنس رویه", d?.upperMaterial);
+  text("جنس زیره", d?.soleMaterial);
+  text("کاربرد", d?.usage);
+  text("کشور سازنده", d?.countryOfOrigin);
+  text("نوع بسته‌شدن", d?.closureType);
+  if (d?.weightGrams)
+    specs.push({ label: "وزن (یک جفت)", value: `${toPersianDigits(d.weightGrams)} گرم` });
   const gender = dto.details?.gender?.trim();
   if (gender) specs.push({ label: "جنسیت", value: GENDER_LABELS[gender.toLowerCase()] ?? gender });
   if (categoryName) specs.push({ label: "دسته‌بندی", value: categoryName });

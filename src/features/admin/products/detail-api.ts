@@ -28,11 +28,17 @@ export async function updateProduct(
   payload: ProductPayload,
   current: Pick<AdminProductDetail, "slug" | "slugLocked">,
 ): Promise<AdminProductDetail> {
-  const { gender, material, slug, ...rest } = payload;
+  const { gender, upperMaterial, soleMaterial, usage, countryOfOrigin, closureType, weightGrams } =
+    payload;
+  const { slug, name, description, categoryId, brandId } = payload;
+  // در PATCH فیلدِ حذف‌شده یعنی «بدون تغییر» و null یعنی «پاک‌کردن»؛ همه را می‌فرستیم تا فرم مرجع باشد.
   const body = {
-    ...rest,
+    name,
+    description,
+    categoryId,
+    brandId,
     ...(!current.slugLocked && slug !== current.slug ? { slug } : {}),
-    shoe: { gender, material },
+    shoe: { gender, upperMaterial, soleMaterial, usage, countryOfOrigin, closureType, weightGrams },
   };
   const res = await api.patch<AdminProductDetailDto>(`/admin/products/${encodeURIComponent(id)}`, {
     body,

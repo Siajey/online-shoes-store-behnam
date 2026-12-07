@@ -66,3 +66,32 @@ export function validateVariant(raw: VariantInput): Validation {
     value: { sku, title, price: price ?? 0, stock: stock ?? 0, isActive: raw.isActive, attributes },
   };
 }
+
+const sameAttributes = (a: readonly VariantAttribute[], b: readonly VariantAttribute[]) =>
+  a.length === b.length && a.every((x, i) => x.name === b[i].name && x.value === b[i].value);
+
+/**
+ * فقط فیلدهایی که نسبت به تنوع فعلی تغییر کرده‌اند.
+ * برای تنوع Dasht مهم است: فرستادن فیلد داده (حتی بدون تغییر) override دستی می‌سازد،
+ * ولی اتصال به محصول به‌تنهایی نه.
+ */
+export function changedFields(
+  current: {
+    sku: string;
+    title: string;
+    price: number;
+    stock: number;
+    isActive: boolean;
+    attributes: readonly VariantAttribute[];
+  },
+  next: VariantPayload,
+): Partial<VariantPayload> {
+  const patch: Partial<VariantPayload> = {};
+  if (next.sku !== current.sku) patch.sku = next.sku;
+  if (next.title !== current.title) patch.title = next.title;
+  if (next.price !== current.price) patch.price = next.price;
+  if (next.stock !== current.stock) patch.stock = next.stock;
+  if (next.isActive !== current.isActive) patch.isActive = next.isActive;
+  if (!sameAttributes(next.attributes, current.attributes)) patch.attributes = next.attributes;
+  return patch;
+}
