@@ -30,6 +30,7 @@ export const adminCopy = {
     discounts: "تخفیف‌ها",
     coupons: "کوپن‌ها",
     orders: "سفارش‌ها",
+    accounting: "حسابداری",
     shipping: "روش‌های ارسال",
     reviews: "نظرات",
     users: "کاربران",

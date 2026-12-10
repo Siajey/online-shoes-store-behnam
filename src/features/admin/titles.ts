@@ -21,6 +21,7 @@ export function adminTitle(pathname: string | null): string {
   if (pathname.startsWith("/admin/coupons")) return adminCopy.nav.coupons;
   if (pathname.startsWith("/admin/orders/")) return adminCopy.titles.orderDetail;
   if (pathname.startsWith("/admin/orders")) return adminCopy.nav.orders;
+  if (pathname.startsWith("/admin/accounting")) return adminCopy.nav.accounting;
   if (pathname.startsWith("/admin/shipping")) return adminCopy.nav.shipping;
   if (pathname.startsWith("/admin/reviews")) return adminCopy.nav.reviews;
   if (pathname.startsWith("/admin/users")) return adminCopy.nav.users;
