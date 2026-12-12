@@ -41,7 +41,7 @@ describe("api client", () => {
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("http://api.test/api/v1/products?limit=2");
     expect(init.credentials).toBe("include");
-    expect((init.headers as Record<string, string>)["x-lang"]).toBeUndefined();
+    expect((init.headers as Record<string, string>)["x-lang"]).toBe("fa");
     expect((init.headers as Record<string, string>)["x-csrf-token"]).toBeUndefined();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
