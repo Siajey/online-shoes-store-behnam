@@ -9,12 +9,16 @@ export const welcomeCopy = {
   /** کلمه‌ی آخر جمله هر چند ثانیه عوض می‌شود. */
   words: ["دویدن", "پیاده‌روی", "باشگاه", "هر روزت"],
   interestTitle: "امروز دنبال چه کفشی هستی؟",
-  /** هر مورد به جستجوی محصولات با همین عبارت می‌رود؛ q را با slug دسته‌های واقعی هم می‌توانید عوض کنید. */
+  /** هر مورد به صفحه‌ی همان دسته‌بندی می‌رود (slug دسته‌ی واقعی فروشگاه). */
   interests: [
-    { label: "دویدن", q: "دویدن" },
-    { label: "باشگاه", q: "باشگاه" },
-    { label: "پیاده‌روی", q: "پیاده‌روی" },
-    { label: "روزمره", q: "روزمره" },
+    { label: "کفش دویدن", slug: "running-shoes" },
+    { label: "کفش باشگاه", slug: "training-shoes" },
+    { label: "کفش پیاده‌روی", slug: "walking-shoes" },
+    { label: "کفش روزمره", slug: "casual-shoes" },
+    { label: "پوتین کوهنوردی", slug: "hiking-boots" },
+    { label: "کفش طبیعت‌گردی", slug: "trekking-shoes" },
+    { label: "دویدن در طبیعت", slug: "trail-running-shoes" },
+    { label: "کفش ضدآب", slug: "waterproof-gore-tex-shoes" },
   ],
   badges: ["ارسال سریع", "خرید راحت", "تنوع در سلیقه ها"],
 } as const;
