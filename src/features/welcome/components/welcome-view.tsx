@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
+import { categoryHref } from "@/features/categories/routes";
 import { welcomeCopy as t } from "../copy";
-import { interestHref } from "../interests";
 import { RotatingWord } from "./rotating-word";
 import { TiltStage } from "./tilt-stage";
 
@@ -121,7 +121,7 @@ export function WelcomeView({ onStart }: { onStart?: () => void }) {
                 {t.interests.map((item) => (
                   <li key={item.label}>
                     <Link
-                      href={interestHref(item.q)}
+                      href={categoryHref(item.slug)}
                       onClick={onStart}
                       className="bg-surface-2 border-line text-fg hover:border-brand focus-visible:outline-brand inline-flex h-10 items-center rounded-full border px-4 text-sm transition-colors focus-visible:outline-2 motion-reduce:transition-none lg:h-12 lg:px-6 lg:text-base"
                     >

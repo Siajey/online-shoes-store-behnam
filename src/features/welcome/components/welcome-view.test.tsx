@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { welcomeCopy as t } from "../copy";
-import { interestHref } from "../interests";
+import { categoryHref } from "@/features/categories/routes";
 import { WelcomeView } from "./welcome-view";
 
 describe("WelcomeView", () => {
@@ -39,9 +39,9 @@ describe("WelcomeView", () => {
     expect(out).toContain(t.lead);
     expect(out).toContain(t.words[0]);
   });
-  it("هر علاقه به جستجوی محصولات همان می‌رود", () => {
+  it("هر مورد به صفحه‌ی دسته‌بندی همان می‌رود", () => {
     for (const item of t.interests) {
-      expect(out).toContain(`href="${interestHref(item.q)}"`);
+      expect(out).toContain(`href="${categoryHref(item.slug)}"`);
       expect(out).toContain(item.label);
     }
   });
