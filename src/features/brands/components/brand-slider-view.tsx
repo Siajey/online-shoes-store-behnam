@@ -16,7 +16,8 @@ function BrandItem({ brand, hidden }: { brand: Brand; hidden: boolean }) {
       draggable={false}
       className="focus-visible:outline-brand group flex w-28 flex-none flex-col items-center gap-2 rounded-2xl p-2 focus-visible:outline-2 lg:w-36"
     >
-      <span className="flex h-16 w-full items-center justify-center lg:h-20">
+      {/* صفحه‌ی سفید ثابت: لوگوی تیره یا رنگی در حالت روشن و تاریک هر دو دیده می‌شود. */}
+      <span className="flex h-16 w-full items-center justify-center rounded-2xl bg-white p-3 ring-1 ring-black/5 lg:h-20">
         {brand.logoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
