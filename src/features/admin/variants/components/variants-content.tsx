@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { StateMessage } from "@/components/ui/state-message";
 import { fetchAdminProducts } from "@/features/admin/products/api";
@@ -31,6 +31,9 @@ import {
 } from "./variants-view";
 
 const PAGE_SIZE = 30;
+const PRODUCT_LIMIT = 30;
+/** مکث بعد از آخرین حرف تایپ‌شده، تا برای هر کلید درخواست نرود. */
+const SEARCH_DELAY_MS = 350;
 
 type List =
   | { status: "loading" }
@@ -64,6 +67,8 @@ export function VariantsContent() {
   const [actionError, setActionError] = useState<string>();
   const [loadingMore, setLoadingMore] = useState(false);
   const [products, setProducts] = useState<ProductOption[]>([]);
+  const [productQuery, setProductQuery] = useState("");
+  const [chosen, setChosen] = useState<ProductOption | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -85,17 +90,38 @@ export function VariantsContent() {
   useEffect(() => {
     if (!needsProducts) return;
     let cancelled = false;
-    fetchAdminProducts({ limit: 50 })
-      .then((page) => {
-        if (!cancelled) setProducts(page.items.map((p) => ({ value: p.id, label: p.name })));
-      })
-      .catch(() => {
-        // اتصال به محصول اختیاری است؛ بدون فهرست هم می‌شود تنوع ساخت.
-      });
+    // بدون عبارت: ۳۰ محصول اول؛ با عبارت: جست‌وجوی سمت سرور (نام یا slug، همه‌ی وضعیت‌ها).
+    const timer = setTimeout(
+      () => {
+        fetchAdminProducts({ q: productQuery, limit: PRODUCT_LIMIT })
+          .then((page) => {
+            if (!cancelled) setProducts(page.items.map((p) => ({ value: p.id, label: p.name })));
+          })
+          .catch(() => {
+            // اتصال به محصول اختیاری است؛ بدون فهرست هم می‌شود تنوع ساخت.
+          });
+      },
+      productQuery.trim() ? SEARCH_DELAY_MS : 0,
+    );
     return () => {
       cancelled = true;
+      clearTimeout(timer);
     };
-  }, [needsProducts]);
+  }, [needsProducts, productQuery]);
+
+  // محصولِ انتخاب‌شده با تغییر جست‌وجو از گزینه‌ها نمی‌افتد.
+  const productOptions = useMemo(
+    () =>
+      chosen && !products.some((p) => p.value === chosen.value) ? [chosen, ...products] : products,
+    [products, chosen],
+  );
+
+  function changeValues(next: VariantInput) {
+    if (next.productId !== values.productId) {
+      setChosen(productOptions.find((p) => p.value === next.productId) ?? null);
+    }
+    setValues(next);
+  }
 
   function restart() {
     setList({ status: "loading" });
@@ -112,6 +138,8 @@ export function VariantsContent() {
 
   function openForm(next: Mode) {
     setMode(next);
+    setProductQuery("");
+    setChosen(null);
     setValues(next.kind === "edit" ? toInput(next.variant) : EMPTY_INPUT);
     setErrors({});
     setFormError(undefined);
@@ -253,8 +281,10 @@ export function VariantsContent() {
           errors={errors}
           formError={formError}
           pending={saving}
-          products={products}
-          onChange={setValues}
+          products={productOptions}
+          productQuery={productQuery}
+          onProductSearch={setProductQuery}
+          onChange={changeValues}
           onSubmit={() => void submit()}
           onCancel={() => setMode({ kind: "list" })}
         />
