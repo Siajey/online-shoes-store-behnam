@@ -2,7 +2,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ResultView } from "@/features/checkout/components/result-view";
 import { ContactLines } from "./components/contact-lines";
-import { DraftNote } from "./components/draft-note";
 import { infoCopy } from "./copy";
 
 describe("صفحه‌های اطلاعاتی تازه", () => {
@@ -18,10 +17,19 @@ describe("صفحه‌های اطلاعاتی تازه", () => {
     expect(all).toContain("فقط به‌صورت آنلاین");
   });
   it("تماس: بدون اطلاعات، پیام جایگزین", () => {
-    expect(renderToStaticMarkup(<ContactLines empty="خالی" />)).toContain("خالی");
+    const none = { phone: "", telegram: "", instagram: "" };
+    expect(renderToStaticMarkup(<ContactLines empty="خالی" contact={none} />)).toContain("خالی");
   });
-  it("یادداشت پیش‌نویس نمایش داده می‌شود", () => {
-    expect(renderToStaticMarkup(<DraftNote />)).toContain("پیش‌نویس");
+  it("تماس: شماره، تلگرام و اینستاگرام لینک و آیکون دارند", () => {
+    const out = renderToStaticMarkup(<ContactLines empty="خالی" />);
+    expect(out).toContain('href="tel:09146363803"');
+    expect(out).toContain('href="https://t.me/SiavashMohammadjani"');
+    expect(out).toContain('href="https://www.instagram.com/behnam_shoes_/"');
+    expect((out.match(/<svg/g) ?? []).length).toBe(3);
+    expect(out).not.toMatch(/class="[^"]*(\s|")(ml|mr|pl|pr|left|right)-/);
+  });
+  it("یادداشت پیش‌نویس دیگر وجود ندارد", () => {
+    expect(JSON.stringify(infoCopy)).not.toContain("پیش‌نویس");
   });
 });
 

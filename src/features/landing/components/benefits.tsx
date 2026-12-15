@@ -7,7 +7,7 @@ const icons: Record<(typeof landingCopy.benefits)[number]["id"], string> = {
   shipping: "M1 6h13v10H1zM14 10h4l3 3v3h-7M5 17a2 2 0 1 0 .01 0M17 17a2 2 0 1 0 .01 0",
   returns: "M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5",
   payment: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
-  authentic: "M3 6h18v12H3zM3 10h18",
+  variety: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
 };
 
 function Icon({ d }: { d: string }): ReactNode {

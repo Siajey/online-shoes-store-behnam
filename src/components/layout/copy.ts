@@ -11,5 +11,10 @@ export const layoutCopy = {
   ordersAndNotifications: "اعلان‌ها و سفارش‌ها",
   contactTitle: "تماس با ما",
   rights: "تمامی حقوق محفوظ است.",
+  developerLabel: "توسعه زیرساخت و برنامه‌نویسی:",
+  developerLink: "آژانس خدمات دیجیتال روشنا",
+  addressTitle: "آدرس فروشگاه",
+  telegramLabel: "تلگرام",
+  instagramLabel: "اینستاگرام",
   cartWithCount: (count: string) => `سبد خرید، ${count} کالا`,
 } as const;
