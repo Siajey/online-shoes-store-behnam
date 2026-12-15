@@ -72,6 +72,26 @@ describe("VariantForm: اتصال به محصول", () => {
     expect(html).toContain("کفش نایک");
     expect(html).toContain("انتقال");
   });
+  it("کادر جست‌وجوی محصول فقط وقتی onProductSearch داده شود نشان داده می‌شود", () => {
+    const without = renderForm(null);
+    expect(without).not.toContain("جست‌وجوی محصول");
+    const withSearch = renderToStaticMarkup(
+      <VariantForm
+        editing={null}
+        values={EMPTY_INPUT}
+        errors={{}}
+        pending={false}
+        products={[]}
+        productQuery="نایک"
+        onProductSearch={noop}
+        onChange={noop}
+        onSubmit={noop}
+        onCancel={noop}
+      />,
+    );
+    expect(withSearch).toContain("جست‌وجوی محصول (نام یا slug)");
+    expect(withSearch).toContain('value="نایک"');
+  });
   it("ویرایش تنوعِ وصل‌شده: انتخاب محصول ندارد", () => {
     expect(renderForm({ ...base, productId: "p9" })).not.toContain("محصول (اختیاری)");
   });

@@ -235,6 +235,9 @@ export type VariantFormProps = {
   formError?: string;
   pending: boolean;
   products: readonly ProductOption[];
+  /** عبارت جست‌وجوی محصول؛ اگر onProductSearch داده نشود، کادر جست‌وجو نمایش داده نمی‌شود. */
+  productQuery?: string;
+  onProductSearch?: (query: string) => void;
   onChange: (values: VariantInput) => void;
   onSubmit: () => void;
   onCancel: () => void;
@@ -247,6 +250,8 @@ export function VariantForm({
   formError,
   pending,
   products,
+  productQuery = "",
+  onProductSearch,
   onChange,
   onSubmit,
   onCancel,
@@ -306,10 +311,19 @@ export function VariantForm({
           onChange={(e) => onChange({ ...values, stock: e.target.value })}
         />
       </div>
+      {(!editing || editing.productId === null) && onProductSearch && (
+        <Input
+          label={t.fields.productSearch}
+          type="search"
+          value={productQuery}
+          hint={t.fields.productHint}
+          onChange={(e) => onProductSearch(e.target.value)}
+        />
+      )}
       {(!editing || editing.productId === null) && (
         <Select
           label={t.fields.product}
-          hint={editing ? t.fields.attachHint : t.fields.productHint}
+          hint={editing ? t.fields.attachHint : onProductSearch ? undefined : t.fields.productHint}
           placeholder={t.fields.noProduct}
           value={values.productId}
           options={products}
