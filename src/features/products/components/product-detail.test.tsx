@@ -51,7 +51,7 @@ describe("ProductDetail", () => {
 
   it("باکس ارسال و بازگشت، لینک نظرات و تب‌ها", () => {
     expect(out).toContain("ارسال و بازگشت");
-    expect(out).toContain("بازگشت کالا تا ۷ روز");
+    expect(out).toContain("بازگشت کالا تا ۲ روز");
     expect(out).toContain('role="tablist"');
   });
   it("توضیحات کوتاه زیر قیمت و مشخصات در تب", () => {

@@ -108,6 +108,18 @@ body::before {
   --animate-sheen: sheen 4.5s ease-in infinite;
   --animate-blob: blob 9s ease-in-out infinite;
   --animate-aurora: aurora 8s ease-in-out infinite;
+  --animate-blink: blink 1.8s ease-in-out infinite;
+
+  /* چشمک نرم برای جلب توجه (ملایم و کندتر از سه بار در ثانیه). */
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
 
   @keyframes float {
     0%,

@@ -51,7 +51,12 @@ describe("متن‌ها", () => {
     const qs = infoCopy.faq.items.map((i) => i.q);
     expect(new Set(qs).size).toBe(qs.length);
   });
-  it("مقدمه‌ی بازگشت، عدد مهلت را می‌گیرد", () => {
-    expect(infoCopy.returns.intro("۷")).toContain("۷ روز");
+  it("مقدمه‌ی بازگشت، مهلت را به ساعت می‌گیرد", () => {
+    expect(infoCopy.returns.intro("۴۸")).toContain("۴۸ ساعت");
+  });
+  it("راهنمای سایز مرحله‌ی عصر ندارد و مرحله‌ی کفی دارد", () => {
+    const steps = infoCopy.sizeGuide.measureSteps.join(" ");
+    expect(steps).not.toContain("عصر");
+    expect(steps).toContain("کفیِ کفشی");
   });
 });

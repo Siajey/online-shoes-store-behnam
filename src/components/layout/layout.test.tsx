@@ -30,8 +30,37 @@ describe("SiteFooter", () => {
     expect(out).toContain("پشتیبانی");
     expect(out).toContain(`© ${siteConfig.copyrightYear}`);
   });
-  it("وقتی اطلاعات تماس خالی است، بخش تماس نمایش داده نمی‌شود", () => {
-    expect(out).not.toContain("تماس با ما");
+  it("شماره‌ی تماس پر است، پس بخش تماس نمایش داده می‌شود", () => {
+    expect(out).toContain("تماس با ما");
+    expect(out).toContain(siteConfig.contact.phone);
+  });
+  it("لینک تلگرام و اینستاگرام با آیکون و برچسب دارد", () => {
+    expect(out).toContain('aria-label="تلگرام"');
+    expect(out).toContain('aria-label="اینستاگرام"');
+    expect(out).toContain(`href="${siteConfig.contact.instagram}"`);
+    expect((out.match(/<svg/g) ?? []).length).toBeGreaterThanOrEqual(2);
+  });
+  it("نام آژانس چشمک می‌زند", () => {
+    expect(out).toContain("آژانس خدمات دیجیتال روشنا");
+    expect(out).toContain("animate-blink");
+  });
+  it("لوگوی فوتر بزرگ‌تر از هدر است", () => {
+    expect(out).toContain("lg:size-20");
+  });
+  it("بخش توسعه‌دهنده با لینک تلگرام دارد", () => {
+    expect(out).toContain("توسعه زیرساخت و برنامه‌نویسی:");
+    expect(out).toContain(`href="${siteConfig.contact.telegram}"`);
+  });
+  it("توضیح برند علامت ؛ و ضمانت اصالت ندارد", () => {
+    expect(siteConfig.description).not.toContain("؛");
+    expect(siteConfig.description).not.toContain("ضمانت اصالت");
+    expect(siteConfig.description).toContain("تنوع بالا در سلایق مختلف");
+  });
+  it("فقط نمادهایی که عکس دارند نشان داده می‌شوند", () => {
+    for (const badge of siteConfig.trustBadges) {
+      if (badge.image) expect(out).toContain(`alt="${badge.label}"`);
+      else expect(out).not.toContain(badge.label);
+    }
   });
 });
 
