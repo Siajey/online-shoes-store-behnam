@@ -14,4 +14,12 @@ const developmentSchema = commonSchema.extend({
 
 const schema = process.env.NODE_ENV === "production" ? productionSchema : developmentSchema;
 
-export const env = schema.parse(process.env);
+/**
+ * مقدارها باید یکی‌یکی و با نام کامل (process.env.NAME) خوانده شوند.
+ * Next فقط همین شکل را هنگام ساخت داخل کد مرورگر قرار می‌دهد؛ دادن خودِ process.env
+ * به schema در مرورگر یک شیء خالی است و NEXT_PUBLIC_API_URL را undefined می‌کند.
+ */
+export const env = schema.parse({
+  NODE_ENV: process.env.NODE_ENV,
+  NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
+});
