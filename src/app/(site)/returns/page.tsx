@@ -6,7 +6,7 @@ import { infoCopy } from "@/features/info/copy";
 import { toPersianDigits } from "@/lib/format";
 
 const c = infoCopy.returns;
-const intro = c.intro(toPersianDigits(siteConfig.policies.returnWindowDays));
+const intro = c.intro(toPersianDigits(siteConfig.policies.returnWindowDays * 24));
 
 export const metadata: Metadata = { title: c.title, description: intro };
 

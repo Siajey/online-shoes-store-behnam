@@ -1,19 +1,12 @@
-import { siteConfig } from "@/config/site";
 import { infoCopy } from "../copy";
+import { ContactLines } from "./contact-lines";
 
-/** راه‌های ارتباطی از config/site.ts؛ اگر خالی باشد، پیام «به‌زودی» نشان داده می‌شود. */
+/** راه‌های ارتباطی صفحه‌ی بازگشت کالا: توضیح کوتاه و فهرست آیکون‌دار. */
 export function ReturnsContact() {
-  const lines = [
-    siteConfig.contact.phone,
-    siteConfig.contact.email,
-    siteConfig.contact.address,
-  ].filter(Boolean);
-  if (lines.length === 0) return <p className="text-fg-muted">{infoCopy.returns.noContact}</p>;
   return (
-    <ul className="text-fg-secondary flex flex-col gap-2 leading-8">
-      {lines.map((line) => (
-        <li key={line}>{line}</li>
-      ))}
-    </ul>
+    <div className="flex flex-col gap-3">
+      <p className="text-fg-secondary leading-8">{infoCopy.returns.contactText}</p>
+      <ContactLines empty={infoCopy.returns.noContact} />
+    </div>
   );
 }
