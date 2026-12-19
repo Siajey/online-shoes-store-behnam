@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SmartImage } from "@/components/ui/smart-image";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { storiesCopy as t } from "../copy";
@@ -47,10 +47,9 @@ export function StoryBarView({
               >
                 <span className="relative block aspect-square w-full max-w-44 lg:max-w-56">
                   <StoryRing seen={isSeen} className="size-full">
-                    <Image
+                    <SmartImage
                       src={story.imageUrl}
                       alt=""
-                      fill
                       unoptimized
                       sizes="(min-width: 1024px) 224px, 25vw"
                       className="object-cover"

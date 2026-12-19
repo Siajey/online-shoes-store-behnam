@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SmartImage } from "@/components/ui/smart-image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -189,10 +189,9 @@ export function StoryViewer({ stories, startIndex, liked, onView, onLike, onClos
             className="absolute inset-0 transition-transform duration-200 ease-out motion-reduce:transition-none"
             style={reduceMotion ? undefined : { transform: "scale(1.1)" }}
           >
-            <Image
+            <SmartImage
               src={story.imageUrl}
               alt={story.caption ?? story.title ?? ""}
-              fill
               unoptimized
               priority
               sizes="448px"

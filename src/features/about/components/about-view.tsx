@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SmartImage } from "@/components/ui/smart-image";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
@@ -25,10 +25,9 @@ function Photo({
 }) {
   return (
     <div className={cn("bg-surface-2 relative aspect-3/4 overflow-hidden rounded-2xl", className)}>
-      <Image
+      <SmartImage
         src={photo.src}
         alt={photo.alt}
-        fill
         sizes={sizes}
         priority={priority}
         className="object-cover"

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SmartImage } from "@/components/ui/smart-image";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { ShoeIllustration } from "@/components/illustrations/shoe-illustration";
@@ -192,7 +192,7 @@ function ItemName({ item }: { item: CartItem }) {
 
 function Thumb({ item }: { item: CartItem }) {
   const inner = item.imageUrl ? (
-    <Image src={item.imageUrl} alt="" fill unoptimized sizes="96px" className="object-cover" />
+    <SmartImage src={item.imageUrl} alt="" unoptimized sizes="96px" className="object-cover" />
   ) : (
     <span className="flex size-full items-center justify-center">
       <ShoeIllustration className="w-16 -rotate-8" />

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SmartImage } from "@/components/ui/smart-image";
 import { useEffect, useRef, useState } from "react";
 import { ShoeIllustration } from "@/components/illustrations/shoe-illustration";
 import { cn } from "@/lib/cn";
@@ -61,11 +61,10 @@ export function ProductGallery({ images, name }: { images: readonly string[]; na
       <div className="bg-surface relative flex h-80 items-center justify-center overflow-hidden rounded-[40px] lg:h-120">
         {current ? (
           // unoptimized: تا دامنه‌ی تصاویر نهایی نشده، تنظیم images.remotePatterns لازم نیست.
-          <Image
+          <SmartImage
             key={current}
             src={current}
             alt={name}
-            fill
             unoptimized
             priority
             sizes="(min-width: 960px) 560px, 100vw"
@@ -121,7 +120,7 @@ export function ProductGallery({ images, name }: { images: readonly string[]; na
                   i === active ? "border-brand" : "hover:border-line border-transparent",
                 )}
               >
-                <Image src={src} alt="" fill unoptimized sizes="100px" className="object-cover" />
+                <SmartImage src={src} alt="" unoptimized sizes="100px" className="object-cover" />
               </button>
             </li>
           ))}
