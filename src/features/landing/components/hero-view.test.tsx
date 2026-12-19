@@ -39,17 +39,17 @@ describe("HeroView", () => {
   it("اندیس خارج از بازه به اسلاید اول برمی‌گردد", () => {
     expect(html(99)).toContain(slides[0].title);
   });
-  it("با عکس پس‌زمینه، عکس رندر می‌شود و کفش برداری نه", () => {
+  it("با عکس پس‌زمینه، عکس رندر می‌شود و جای‌نگهدار نه", () => {
     const withBg = [
       { ...slides[0], bg: { desktop: "/hero/a-desktop.webp", mobile: "/hero/a-mobile.webp" } },
     ];
     const out = html(0, withBg);
     expect(out).toContain('src="/hero/a-mobile.webp"');
     expect(out).toContain('srcSet="/hero/a-desktop.webp"');
-    expect(out).not.toContain('role="img"');
+    expect(out).not.toContain('data-image-placeholder="empty"');
     expect(out).toContain(withBg[0].title);
   });
-  it("بدون عکس پس‌زمینه، کفش برداری نشان داده می‌شود", () => {
-    expect(html(0)).toContain('role="img"');
+  it("بدون عکس پس‌زمینه، جای‌نگهدار تصویر نشان داده می‌شود", () => {
+    expect(html(0)).toContain("data-image-placeholder");
   });
 });

@@ -1,11 +1,11 @@
-import Image from "next/image";
+import { ImagePlaceholder } from "@/components/ui/image-placeholder";
+import { SmartImage, SmartImg } from "@/components/ui/smart-image";
 import Link from "next/link";
 import { formatPrice, toPersianDigits } from "@/lib/format";
 import { landingCopy } from "../copy";
 import { heroCopy as t } from "../hero-copy";
 import { isProductTile, type AsideItem, type ProductTile } from "../hero-aside";
 import { ASIDE_TILES, type AsideTile, type HeroSlide } from "../hero-slides";
-import { HeroShoe } from "./hero-shoe";
 
 const focus = "focus-visible:outline-brand focus-visible:outline-2 focus-visible:outline-offset-2";
 const ctaBase =
@@ -140,15 +140,16 @@ function ProductAsideTile({ tile, delay }: { tile: ProductTile; delay: number })
         </span>
         <span className="flex items-center gap-4 lg:flex-col lg:items-stretch lg:gap-3">
           <span className="relative block size-24 shrink-0 overflow-hidden rounded-2xl border border-white/50 bg-white/30 lg:aspect-[4/3] lg:size-auto">
-            {tile.imageUrl && (
-              <Image
+            {tile.imageUrl ? (
+              <SmartImage
                 src={tile.imageUrl}
                 alt=""
-                fill
                 unoptimized
                 sizes="(min-width: 60rem) 320px, 96px"
                 className="object-cover"
               />
+            ) : (
+              <ImagePlaceholder className="bg-transparent" />
             )}
           </span>
           <span className="flex min-w-0 flex-col gap-1.5">
@@ -219,15 +220,16 @@ export function HeroView({
       >
         {slide.bg && (
           <>
-            <picture className="relative -mx-5 -mt-5 block aspect-[1600/1160] lg:absolute lg:inset-0 lg:m-0 lg:aspect-auto">
-              <source media="(min-width: 60rem)" srcSet={slide.bg.desktop} />
-              {}
-              <img
-                src={slide.bg.mobile}
-                alt={slide.bgAlt ?? ""}
-                className="absolute inset-0 size-full object-cover"
-              />
-            </picture>
+            <div className="relative -mx-5 -mt-5 block aspect-[1600/1160] lg:absolute lg:inset-0 lg:m-0 lg:aspect-auto">
+              <picture className="contents">
+                <source media="(min-width: 60rem)" srcSet={slide.bg.desktop} />
+                <SmartImg
+                  src={slide.bg.mobile}
+                  alt={slide.bgAlt ?? ""}
+                  className="absolute inset-0 size-full object-cover"
+                />
+              </picture>
+            </div>
             <div
               aria-hidden="true"
               className="absolute inset-0 hidden lg:block lg:bg-linear-to-l lg:from-black/80 lg:via-black/50 lg:to-transparent"
@@ -296,33 +298,8 @@ export function HeroView({
               className="hidden lg:order-none lg:block lg:min-h-85 lg:flex-1"
             />
           ) : (
-            <div className="relative order-first flex min-h-57 flex-1 items-center justify-center lg:order-none lg:min-h-85">
-              <div
-                className="absolute size-52 rounded-full lg:size-90"
-                style={{ background: slide.disc }}
-              />
-              <div className="border-line absolute size-64 rounded-full border-2 border-dashed lg:size-110" />
-              <HeroShoe
-                kind={slide.shoe}
-                upper={slide.upper}
-                stripe={slide.stripe}
-                className="relative block h-auto w-75 max-w-full -rotate-9 lg:w-117.5"
-              />
-              <div
-                className="absolute end-0 top-0 flex size-21 rotate-8 flex-col items-center justify-center rounded-full text-center lg:end-[4%] lg:top-[6%] lg:size-28"
-                style={{
-                  background: "#f2b84b",
-                  color: "#14202b",
-                  boxShadow: "0 0 0 5px var(--bg-surface)",
-                }}
-              >
-                <span className="text-[22px] leading-tight font-extrabold lg:text-3xl">
-                  {slide.badge.top}
-                </span>
-                <span className="text-xs leading-snug font-bold lg:text-sm">
-                  {slide.badge.bottom}
-                </span>
-              </div>
+            <div className="relative order-first aspect-[1600/1160] overflow-hidden rounded-3xl lg:order-none lg:aspect-auto lg:min-h-85 lg:flex-1">
+              <ImagePlaceholder />
             </div>
           )}
         </div>
