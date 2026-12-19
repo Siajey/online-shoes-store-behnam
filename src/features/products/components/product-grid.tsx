@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SmartImage } from "@/components/ui/smart-image";
 import { useState } from "react";
 import { favouritesCopy } from "@/features/favourites/copy";
 import { favouritesStore } from "@/features/favourites/instance";
@@ -64,10 +64,9 @@ export function ProductGrid({
           image={
             product.imageUrl ? (
               // unoptimized: تا دامنه‌ی تصاویر نهایی نشده، تنظیم images.remotePatterns لازم نیست.
-              <Image
+              <SmartImage
                 src={product.imageUrl}
                 alt={product.name}
-                fill
                 unoptimized
                 sizes="(min-width: 1280px) 270px, (min-width: 640px) 33vw, 50vw"
                 className="object-cover"

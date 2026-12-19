@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SmartImage } from "@/components/ui/smart-image";
 import Link from "next/link";
 import { glass } from "@/lib/glass";
 import { cn } from "@/lib/cn";
@@ -17,10 +17,9 @@ export function BlogCard({ post }: { post: BlogPostSummary }) {
       >
         <div className="bg-surface-2 relative aspect-square w-28 flex-none sm:aspect-video sm:w-full">
           {post.coverImageUrl && (
-            <Image
+            <SmartImage
               src={post.coverImageUrl}
               alt=""
-              fill
               unoptimized
               sizes="(min-width: 640px) 380px, 112px"
               className="object-cover"

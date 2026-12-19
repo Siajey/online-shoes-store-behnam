@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
+import { ImagePlaceholder } from "@/components/ui/image-placeholder";
 import { siteConfig } from "@/config/site";
 import { RatingStars } from "@/features/reviews/components/rating-stars";
 import { cn } from "@/lib/cn";
@@ -102,7 +103,7 @@ export function ProductCard({
             unavailable && "opacity-50",
           )}
         >
-          {image}
+          {image ?? <ImagePlaceholder />}
         </div>
       </div>
 

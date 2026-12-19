@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { SmartImage } from "@/components/ui/smart-image";
+import { ImagePlaceholder } from "@/components/ui/image-placeholder";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Address } from "@/features/addresses/types";
@@ -173,8 +174,10 @@ function Favourites({ favourites }: { favourites: Load<SummaryFavourites> }) {
                   aria-label={p.name}
                   className="bg-surface-2 focus-visible:outline-brand relative block size-20 overflow-hidden rounded-xl focus-visible:outline-2"
                 >
-                  {p.imageUrl && (
-                    <Image src={p.imageUrl} alt="" fill sizes="80px" className="object-cover" />
+                  {p.imageUrl ? (
+                    <SmartImage src={p.imageUrl} alt="" sizes="80px" className="object-cover" />
+                  ) : (
+                    <ImagePlaceholder />
                   )}
                 </Link>
               </li>

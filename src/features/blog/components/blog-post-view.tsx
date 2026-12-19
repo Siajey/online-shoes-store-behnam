@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SmartImage } from "@/components/ui/smart-image";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { toPersianDigits } from "@/lib/format";
@@ -50,10 +50,9 @@ export function BlogPostView({ post }: { post: BlogPost }) {
       </header>
       {post.coverImageUrl && (
         <div className="bg-surface-2 relative aspect-video w-full overflow-hidden rounded-3xl">
-          <Image
+          <SmartImage
             src={post.coverImageUrl}
             alt=""
-            fill
             unoptimized
             priority
             sizes="(min-width: 960px) 768px, 100vw"

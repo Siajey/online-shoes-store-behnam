@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SmartImage } from "@/components/ui/smart-image";
 import Link from "next/link";
 import { ShoeIllustration } from "@/components/illustrations/shoe-illustration";
 import { cn } from "@/lib/cn";
@@ -24,10 +24,9 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
                 // alt خالی: نام دسته همان بالا نوشته شده است. unoptimized تا دامنه‌ی تصاویر نهایی شود.
                 // عکس کل فضای باقی‌مانده‌ی کارت را پر می‌کند (object-cover) و گوشه‌هایش گرد است.
                 <span className="relative min-h-0 flex-1 overflow-hidden rounded-2xl">
-                  <Image
+                  <SmartImage
                     src={imageSrc}
                     alt=""
-                    fill
                     unoptimized
                     sizes="(min-width: 60rem) 240px, 45vw"
                     className="object-cover object-center transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"

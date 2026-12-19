@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { SmartImage } from "@/components/ui/smart-image";
+import { ImagePlaceholder } from "@/components/ui/image-placeholder";
 import { siteConfig } from "@/config/site";
 import { formatPrice } from "@/lib/format";
 import { statusLabel, STATUS_TONE, TONE_CLASS } from "../status";
@@ -24,7 +25,11 @@ export function StatusBadge({ status }: { status: OrderStatus }) {
 export function Thumb({ src, alt }: { src?: string; alt: string }) {
   return (
     <span className="bg-surface-2 relative block size-16 shrink-0 overflow-hidden rounded-lg">
-      {src && <Image src={src} alt={alt} fill sizes="64px" className="object-cover" />}
+      {src ? (
+        <SmartImage src={src} alt={alt} sizes="64px" className="object-cover" />
+      ) : (
+        <ImagePlaceholder />
+      )}
     </span>
   );
 }
