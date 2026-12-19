@@ -3,7 +3,7 @@ export const siteConfig = {
   name: "کفش بهنام",
   description: "فروشگاه آنلاین کفش، خرید آسان، ارسال سریع، تنوع بالا در سلایق مختلف",
   /** آدرس عمومی سایت برای sitemap و پیش‌نمایش لینک. در استقرار با NEXT_PUBLIC_SITE_URL مقدار بدهید. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001",
   locale: "fa-IR",
   currency: { unit: "تومان" as const },
   /** سال شمسی برای فوتر. ثابت نوشته می‌شود تا صفحه‌ها بدون زمان جاری ایستا بمانند. */
@@ -12,7 +12,7 @@ export const siteConfig = {
   contact: {
     phone: "09146363803",
     email: "",
-    address: "آذزبایجان غربی - شهرستان مهاباد - مهاباد مال - طبقه ی زیر زمین - غرفه A63",
+    address: "آذربایجان غربی - شهرستان مهاباد - مهاباد مال - طبقه ی زیر زمین - غرفه A63",
     telegram: "https://t.me/SiavashMohammadjani",
     instagram: "https://www.instagram.com/behnam_shoes_/",
   },

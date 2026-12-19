@@ -37,7 +37,19 @@ const remotePatterns: Pattern[] = [
   })),
 ].filter((p): p is Pattern => p !== null);
 
+/** هدرهای امنیتی بی‌خطر. HSTS و CSP را بعداً (و در nginx یا حالت report-only) اضافه کنید. */
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
   images: { remotePatterns },
   /* config options here */
   cacheComponents: true,
