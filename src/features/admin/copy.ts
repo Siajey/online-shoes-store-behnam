@@ -35,6 +35,7 @@ export const adminCopy = {
     reviews: "نظرات",
     users: "کاربران",
     blog: "بلاگ",
+    health: "سلامت سیستم",
     settings: "تنظیمات سایت",
   },
 } as const;
