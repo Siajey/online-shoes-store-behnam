@@ -11,6 +11,7 @@ import {
   CalculatorIcon,
   ChatIcon,
   ExitIcon,
+  PulseIcon,
   LayersIcon,
   StoryIcon,
   PercentIcon,
@@ -43,6 +44,7 @@ const ITEMS: readonly Item[] = [
   { href: "/admin/reviews", label: adminCopy.nav.reviews, Icon: ChatIcon },
   { href: "/admin/users", label: adminCopy.nav.users, Icon: UsersIcon },
   { href: "/admin/blog", label: adminCopy.nav.blog, Icon: BlogIcon },
+  { href: "/admin/health", label: adminCopy.nav.health, Icon: PulseIcon },
   { href: "/admin/settings", label: adminCopy.nav.settings, Icon: SettingsIcon },
 ];
 

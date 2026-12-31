@@ -150,3 +150,10 @@ export const StoryIcon = (props: IconProps) => (
     <circle cx="12" cy="12" r="4.5" />
   </Icon>
 );
+
+/** سلامت سیستم */
+export const PulseIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M3 12h4l2-6 4 12 2-6h6" />
+  </Icon>
+);
